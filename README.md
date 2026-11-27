@@ -1,11 +1,11 @@
 <div align="center">
 
-# AROMA Dynamic Systemless Debloater
+# ADSD — AROMA Dynamic Systemless Debloater
 
 **Dynamic, 100% Systemless Android Debloater — Powered by [AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer) (`arm64-v8a` & `armeabi-v7a`) for Custom Recoveries and Magisk / KernelSU / APatch**
 
-[![GitHub Release](https://img.shields.io/github/v/release/Miustone/AROMA-Dynamic-Systemless-Debloater?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater/releases)
-[![GitHub Downloads](https://img.shields.io/github/downloads/Miustone/AROMA-Dynamic-Systemless-Debloater/total?label=Downloads&color=00AA55)](https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater/releases)
+[![GitHub Release](https://img.shields.io/github/v/release/Miustone/ADSD?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/ADSD/releases)
+[![GitHub Downloads](https://img.shields.io/github/downloads/Miustone/ADSD/total?label=Downloads&color=00AA55)](https://github.com/Miustone/ADSD/releases)
 [![Engine](https://img.shields.io/badge/Engine-AROMA--Next%20V26.11--RC4-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
 [![Architectures](https://img.shields.io/badge/Arch-arm64--v8a%20%7C%20armeabi--v7a-222222)](#downloads--usage)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
@@ -106,7 +106,7 @@ Every detected APK on every partition is automatically grouped and labeled into 
 
 ## Downloads & Usage
 
-**GitHub Releases:** [Releases](https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater/releases)
+**GitHub Releases:** [Releases](https://github.com/Miustone/ADSD/releases)
 
 1. Download **`AROMA-Dynamic-Systemless-Debloater.zip`** and copy it to your device.
 2. Flash it in **Custom Recovery** (TWRP / OrangeFox / AERA → full **60–120Hz Touch GUI**) or inside the **Magisk / KernelSU / APatch** app (automatic **Volume Key Selector**).

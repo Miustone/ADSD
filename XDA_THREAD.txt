@@ -1,4 +1,4 @@
-[CENTER][SIZE="6"][B][COLOR="#0099CC"]AROMA[/COLOR] Dynamic Systemless Debloater[/B][/SIZE]
+[CENTER][SIZE="6"][B][COLOR="#0099CC"]ADSD[/COLOR] — AROMA Dynamic Systemless Debloater[/B][/SIZE]
 [SIZE="3"]Dynamic, 100% Systemless Android Debloater — Powered by [B][COLOR="#0099CC"]AROMA-Next-Installer V26.11-RC4[/COLOR][/B] for Custom Recoveries & [B][COLOR="#00AA55"]Magisk / KernelSU / APatch[/COLOR][/B][/SIZE]
 [COLOR="#7F8C8D"][I]Live Partition App Discovery • Multi-Page Partition Lists • Non-Launcher Background & Critical Warnings • Zero Hardcoded Lists • 100% Reversible[/I][/COLOR][/CENTER]
 
@@ -32,7 +32,7 @@ Built on **[URL="https://github.com/Miustone/AROMA-Next-Installer"]AROMA-Next-In
 [HR][/HR]
 
 [SIZE="5"][B][COLOR="#0099CC"]Downloads & Installation[/COLOR][/B][/SIZE]
-[B]GitHub Releases:[/B] [URL="https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater/releases"]https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater/releases[/URL]
+[B]GitHub Releases:[/B] [URL="https://github.com/Miustone/ADSD/releases"]https://github.com/Miustone/ADSD/releases[/URL]
 
 [LIST=1]
 [*]Download [B][COLOR="#00AA55"]`AROMA-Dynamic-Systemless-Debloater.zip`[/COLOR][/B] and copy it to your phone.
@@ -79,7 +79,7 @@ python tests/test_debloater.py[/CODE]
 
 [SIZE="4"][B][COLOR="#0099CC"]Links & Credits[/COLOR][/B][/SIZE]
 [LIST]
-[*][B]Source, Releases & Changelog (GitHub):[/B] [URL="https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater"]https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater[/URL]
+[*][B]Source, Releases & Changelog (GitHub):[/B] [URL="https://github.com/Miustone/ADSD"]https://github.com/Miustone/ADSD[/URL]
 [*][B]Powered by AROMA-Next-Installer (V26.11-RC4):[/B] [URL="https://github.com/Miustone/AROMA-Next-Installer"]https://github.com/Miustone/AROMA-Next-Installer[/URL]
 [*][B]Support:[/B] [COLOR="#00AA55"]Miustone[/COLOR] (XDA & GitHub)
 [*][B]Original AROMA Installer:[/B] [URL="https://github.com/amarullz/AROMA-Installer"]Ahmad Amarullah (amarullz)[/URL] — [COLOR="#7F8C8D"]2013 amarullz | 2026 Miustone — Apache License 2.0[/COLOR]
@@ -107,9 +107,9 @@ python tests/test_debloater.py[/CODE]
 
 [HIDE="Click to view Screenshots (6 Thumbnails — Full QHD+ on Click)"]
 [CENTER]
-[URL="https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/01-welcome-scan.png"][IMG]https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/thumbs/01-welcome-scan.png[/IMG][/URL] [URL="https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/02-partitions-filter.png"][IMG]https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/thumbs/02-partitions-filter.png[/IMG][/URL] [URL="https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/03-partition-apps.png"][IMG]https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/thumbs/03-partition-apps.png[/IMG][/URL]
+[URL="https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/01-welcome-scan.png"][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/01-welcome-scan.png[/IMG][/URL] [URL="https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/02-partitions-filter.png"][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/02-partitions-filter.png[/IMG][/URL] [URL="https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/03-partition-apps.png"][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/03-partition-apps.png[/IMG][/URL]
 
-[URL="https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/04-review-summary.png"][IMG]https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/thumbs/04-review-summary.png[/IMG][/URL] [URL="https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/05-warning-confirm.png"][IMG]https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/thumbs/05-warning-confirm.png[/IMG][/URL] [URL="https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/06-finished.png"][IMG]https://raw.githubusercontent.com/Miustone/AROMA-Dynamic-Systemless-Debloater/main/screenshots/thumbs/06-finished.png[/IMG][/URL]
+[URL="https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/04-review-summary.png"][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/04-review-summary.png[/IMG][/URL] [URL="https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/05-warning-confirm.png"][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/05-warning-confirm.png[/IMG][/URL] [URL="https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/06-finished.png"][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/06-finished.png[/IMG][/URL]
 
 [COLOR="#7F8C8D"][SIZE="2"]1. Welcome & Live Scan Overview • 2. Partitions & Safety Filter • 3. Partition App List & Warnings • 4. Debloat Review Summary • 5. Background / Critical Confirmation • 6. Systemless Module Installed[/SIZE][/COLOR]
 [/CENTER]
