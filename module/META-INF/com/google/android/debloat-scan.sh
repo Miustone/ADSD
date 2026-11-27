@@ -632,10 +632,12 @@ else
     printf '  "parts", "Detected Android Partitions (%d Apps)", "", "group"' "$total_apps"
 
     while IFS='|' read -r p_name p_tot p_l p_bg p_c p_ex; do
-      p_title="/${p_name} (${p_tot} Apps)"
-      p_desc="${p_l} Launcher | ${p_bg} Background [!] | ${p_c} Critical [!!]"
+      p_lbl="Apps"
+      [ "$p_tot" -eq 1 ] && p_lbl="App"
+      p_title="/${p_name} (${p_tot} ${p_lbl})"
+      p_desc="${p_l} Launcher • ${p_bg} Bg [!] • ${p_c} Crit [!!]"
       if [ "$p_ex" -gt 0 ]; then
-        p_desc="${p_desc} | ${p_ex} active"
+        p_desc="${p_desc} • ${p_ex} active"
       fi
       # Pre-check all partitions in Touch GUI; in VolKey mode pre-check partitions with launcher or active debloats
       if [ "$is_volkey" = "1" ]; then

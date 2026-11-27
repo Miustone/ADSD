@@ -26,7 +26,7 @@ Powered by **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miusto
 ## Screenshots
 
 <p align="center">
-  <em>Captured on Google Pixel 7 Pro (Android 17) • OrangeFox R12.0 • Black &amp; White Theme + Google Sans Default — Click any screenshot for full QHD+ resolution</em>
+  <em>Captured on Google Pixel 7 Pro (Android 17) • OrangeFox R12.0 • AMOLED Modern (Monochrome White Default) + Google Sans — Lossless PNGs — Click any screenshot for full QHD+ resolution</em>
 </p>
 
 <div align="center">
@@ -48,13 +48,13 @@ Powered by **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miusto
         <a href="screenshots/03-system-apps.png">
           <img src="screenshots/thumbs/03-system-apps.png" width="185" alt="/system Page 1/3">
         </a><br>
-        <sub><b>3. /system (Page 1/3)</b></sub>
+        <sub><b>3. /system (Launcher &amp; [!])</b></sub>
       </td>
       <td align="center">
         <a href="screenshots/04-system-ext-apps.png">
-          <img src="screenshots/thumbs/04-system-ext-apps.png" width="185" alt="/system_ext Page 1/2">
+          <img src="screenshots/thumbs/04-system-ext-apps.png" width="185" alt="/system Page 2/3 Warnings">
         </a><br>
-        <sub><b>4. /system_ext (Page 1/2)</b></sub>
+        <sub><b>4. /system ([!] &amp; [!!] Risk)</b></sub>
       </td>
     </tr>
     <tr>
@@ -62,13 +62,13 @@ Powered by **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miusto
         <a href="screenshots/05-product-apps-p1.png">
           <img src="screenshots/thumbs/05-product-apps-p1.png" width="185" alt="/product Page 1/5">
         </a><br>
-        <sub><b>5. /product (Page 1/5)</b></sub>
+        <sub><b>5. /product (Launcher Apps)</b></sub>
       </td>
       <td align="center">
         <a href="screenshots/06-product-apps-p2.png">
-          <img src="screenshots/thumbs/06-product-apps-p2.png" width="185" alt="/product Page 2/5 & Warnings">
+          <img src="screenshots/thumbs/06-product-apps-p2.png" width="185" alt="/product Background Warnings">
         </a><br>
-        <sub><b>6. /product (Page 2/5)</b></sub>
+        <sub><b>6. /product ([!] Warnings)</b></sub>
       </td>
       <td align="center">
         <a href="screenshots/07-debloat-review.png">
