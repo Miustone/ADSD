@@ -23,9 +23,21 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build flashable ZIP & run full verification suite
+      - name: Package ADSD with AROMA-Next-Installer Action
+        id: ani
+        uses: Miustone/aroma-next-action@v1
+        with:
+          source_dir: module
+          template: magisk
+          aroma_version: latest
+          architectures: arm64,arm32
+          output_zip: dist/AROMA-Dynamic-Systemless-Debloater.zip
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run full verification suite & SHA-256 checksums
         run: |
-          python tests/test_debloater.py
+          echo "Packaged with ANI release: ${{ steps.ani.outputs.aroma_release }} (${{ steps.ani.outputs.zip_size }} bytes)"
+          python tests/test_debloater.py --skip-build
           (cd dist && sha256sum AROMA-Dynamic-Systemless-Debloater.zip > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-End-to-end verification suite for AROMA Dynamic Systemless Debloater (RC4).
+End-to-end verification suite for AROMA Dynamic Systemless Debloater (ANI V26.11-RC5).
 Tests:
-  1. ZIP packaging (LF line endings, Unix 0755/0644 perms, RC4 binaries & assets)
+  1. ZIP packaging (LF line endings, Unix 0755/0644 perms, ANI binaries & AMOLED Modern assets)
   2. Strict Edify syntax & C buffer-size checks on aroma-config and generated .edify files
-  3. POSIX /bin/sh syntax checks (`sh -n`) across every shell script via WSL
+  3. POSIX /bin/sh syntax checks (`sh -n`) across every shell script (incl. ANI scripts from ZIP)
   4. Full end-to-end mock Android 16 filesystem test:
        - Real synthetic APKs with UTF-16LE & UTF-8 binary AndroidManifest.xml
        - Symlink deduplication (/system -> /system_root/system)
@@ -15,6 +15,7 @@ Tests:
        - customize.sh execution generating real Magisk .replace & state files
 """
 
+import argparse
 from pathlib import Path
 import re
 import subprocess
@@ -174,11 +175,14 @@ def verify_edify_syntax_and_limits(edify_text: str, filename: str, check_form_li
             idx += 1
 
 
-def test_build_and_zip() -> None:
-    print("[1/4] Building flashable ZIP via build_zip.py...")
-    res = subprocess.run([sys.executable, str(ROOT / "build_zip.py")], check=True, capture_output=True, text=True)
-    print(" ", res.stdout.strip())
-    assert ZIP_PATH.exists(), "Output ZIP missing!"
+def test_build_and_zip(skip_build: bool = False) -> None:
+    if skip_build:
+        print("[1/4] Verifying pre-packaged ZIP (built via aroma-next-action)...")
+    else:
+        print("[1/4] Building flashable ZIP via build_zip.py...")
+        res = subprocess.run([sys.executable, str(ROOT / "build_zip.py")], check=True, capture_output=True, text=True)
+        print(" ", res.stdout.strip())
+    assert ZIP_PATH.exists(), f"Output ZIP missing: {ZIP_PATH}"
 
     with zipfile.ZipFile(ZIP_PATH, "r") as zf:
         names = set(zf.namelist())
@@ -195,6 +199,7 @@ def test_build_and_zip() -> None:
             "META-INF/com/google/android/bin/aroma_installer-arm64",
             "META-INF/com/google/android/bin/aroma_installer-arm32",
             "META-INF/com/google/android/aroma/ttf/GoogleSans-Regular.ttf",
+            "META-INF/com/google/android/aroma/themes/amoled/theme.prop",
             "META-INF/com/google/android/aroma/themes/blacknwhite/theme.prop",
             "META-INF/com/google/android/aroma/langs/en.lang",
         }
@@ -213,24 +218,33 @@ def test_build_and_zip() -> None:
                 assert b"\r" not in data, f"{info.filename} contains CR bytes!"
 
     verify_edify_syntax_and_limits((MODULE_DIR / "META-INF/com/google/android/aroma-config").read_text("utf-8"), "aroma-config")
-    print("  [PASS] ZIP structure, RC4 assets, Unix permissions, LF endings, and aroma-config syntax verified.")
+    print("  [PASS] ZIP structure, ANI assets, Unix permissions, LF endings, and aroma-config syntax verified.")
 
 
 def test_sh_syntax() -> None:
     print("[2/4] Checking POSIX sh syntax...")
-    scripts = [
-        MODULE_DIR / "customize.sh",
-        MODULE_DIR / "META-INF/com/google/android/update-binary",
-        MODULE_DIR / "META-INF/com/google/android/magisk-installer",
-        MODULE_DIR / "META-INF/com/google/android/aroma-mod-lib.sh",
-        MODULE_DIR / "META-INF/com/google/android/debloat-scan.sh",
-        MODULE_DIR / "META-INF/com/google/android/debloat-gen-pages.sh",
-        MODULE_DIR / "META-INF/com/google/android/debloat-summary.sh",
+    zip_scripts = [
+        "customize.sh",
+        "META-INF/com/google/android/update-binary",
+        "META-INF/com/google/android/magisk-installer",
+        "META-INF/com/google/android/aroma-mod-lib.sh",
+        "META-INF/com/google/android/debloat-scan.sh",
+        "META-INF/com/google/android/debloat-gen-pages.sh",
+        "META-INF/com/google/android/debloat-summary.sh",
     ]
-    cmds = " && ".join(f'sh -n "{to_sh_path(s)}"' for s in scripts)
-    res = run_sh(cmds)
-    assert res.returncode == 0, f"POSIX sh -n failed:\n{res.stdout}\n{res.stderr}"
-    print(f"  [PASS] All {len(scripts)} shell scripts passed POSIX `sh -n`.")
+    with tempfile.TemporaryDirectory(prefix="adsd_sh_check_") as td:
+        tmp = Path(td)
+        extracted: list[Path] = []
+        with zipfile.ZipFile(ZIP_PATH, "r") as zf:
+            for rel in zip_scripts:
+                out = tmp / rel
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes(zf.read(rel))
+                extracted.append(out)
+        cmds = " && ".join(f'sh -n "{to_sh_path(s)}"' for s in extracted)
+        res = run_sh(cmds)
+        assert res.returncode == 0, f"POSIX sh -n failed:\n{res.stdout}\n{res.stderr}"
+    print(f"  [PASS] All {len(zip_scripts)} shell scripts passed POSIX `sh -n`.")
 
 
 def test_end_to_end_simulation() -> None:
@@ -432,10 +446,14 @@ def test_end_to_end_simulation() -> None:
         # Step 4: Simulate customize.sh execution (Magisk Systemless Mode)
         print("[4/4] Simulating customize.sh systemless installation...")
         (modpath / "module.prop").write_text((MODULE_DIR / "module.prop").read_text("utf-8"), encoding="utf-8", newline="\n")
+        modlib_extracted = aroma_tmp / "META-INF/com/google/android/aroma-mod-lib.sh"
+        modlib_extracted.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(ZIP_PATH, "r") as zf:
+            modlib_extracted.write_bytes(zf.read("META-INF/com/google/android/aroma-mod-lib.sh"))
+
         w_mod = to_sh_path(modpath)
         w_zip = to_sh_path(ZIP_PATH)
         w_cust = to_sh_path(MODULE_DIR / "customize.sh")
-        w_lib = to_sh_path(MODULE_DIR / "META-INF/com/google/android/aroma-mod-lib.sh")
 
         sim_driver = f'''
 set -e
@@ -449,8 +467,6 @@ export ZIPFILE="{w_zip}"
 export AROMA_TMP="{w_tmp}"
 export AROMA_DONE=1
 export BOOTMODE=false
-mkdir -p "$TMPDIR/META-INF/com/google/android"
-cp "{w_lib}" "$TMPDIR/META-INF/com/google/android/aroma-mod-lib.sh"
 . "{w_cust}"
 '''
         res = run_sh(sim_driver)
@@ -470,7 +486,10 @@ cp "{w_lib}" "$TMPDIR/META-INF/com/google/android/aroma-mod-lib.sh"
 
 
 if __name__ == "__main__":
-    test_build_and_zip()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--skip-build", action="store_true", help="Skip build_zip.py and validate existing dist ZIP (e.g. from aroma-next-action)")
+    args = ap.parse_args()
+    test_build_and_zip(skip_build=args.skip_build)
     test_sh_syntax()
     test_end_to_end_simulation()
     print("\nALL TESTS PASSED SUCCESSFULLY!")

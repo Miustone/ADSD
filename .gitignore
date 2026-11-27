@@ -1,4 +1,5 @@
 ﻿dist/
+.aroma-cache/
 *.zip
 __pycache__/
 *.pyc

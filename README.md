@@ -173,8 +173,11 @@ Every detected APK on every partition is automatically grouped and labeled into 
 
 ## Building & Testing
 
+GitHub Actions automatically packages ADSD using **[`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action)** (fetching the latest **ANI** binaries, themes, fonts, and Material 3 icons on the fly — zero ~5 MB binaries committed to this repository!).
+
 ```bash
-# Build dist/AROMA-Dynamic-Systemless-Debloater.zip (enforces LF & Unix 0755/0644 perms)
+# Build dist/AROMA-Dynamic-Systemless-Debloater.zip locally
+# (auto-fetches & caches ANI Magisk Template into .aroma-cache/, or pass --aroma-zip <path> offline)
 python build_zip.py
 
 # Run full automated verification suite (ZIP audit, POSIX sh -n, 39-APK mock Android 16 scan,
