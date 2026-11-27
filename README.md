@@ -4,6 +4,7 @@
 
 **Dynamic, 100% Systemless Android Debloater — Powered by [AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer) (`arm64-v8a` & `armeabi-v7a`) for Custom Recoveries and Magisk / KernelSU / APatch**
 
+[![Build & Release](https://github.com/Miustone/ADSD/actions/workflows/release.yml/badge.svg)](https://github.com/Miustone/ADSD/actions/workflows/release.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/Miustone/ADSD?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/ADSD/releases)
 [![GitHub Downloads](https://img.shields.io/github/downloads/Miustone/ADSD/total?label=Downloads&color=00AA55)](https://github.com/Miustone/ADSD/releases)
 [![Engine](https://img.shields.io/badge/Engine-AROMA--Next%20V26.11--RC4-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
