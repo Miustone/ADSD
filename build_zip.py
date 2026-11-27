@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Packager for AROMA-Dynamic-Systemless-Debloater.zip (based on AROMA-Next-Installer V26.11-RC4).
+Packager for AROMA-Dynamic-Systemless-Debloater.zip (based on AROMA-Next-Installer V26.11-RC5).
 Ensures strict LF line endings for all shell/Edify/prop scripts and exact Unix 0755/0644 permissions.
 """
 

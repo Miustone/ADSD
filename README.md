@@ -2,12 +2,12 @@
 
 # ADSD — AROMA Dynamic Systemless Debloater
 
-**Dynamic, 100% Systemless Android Debloater — Powered by [AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer) (`arm64-v8a` & `armeabi-v7a`) for Custom Recoveries and Magisk / KernelSU / APatch**
+**Dynamic, 100% Systemless Android Debloater — Powered by [AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miustone/AROMA-Next-Installer) (`arm64-v8a` & `armeabi-v7a`) for Custom Recoveries and Magisk / KernelSU / APatch**
 
 [![Build & Release](https://github.com/Miustone/ADSD/actions/workflows/release.yml/badge.svg)](https://github.com/Miustone/ADSD/actions/workflows/release.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/Miustone/ADSD?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/ADSD/releases)
 [![GitHub Downloads](https://img.shields.io/github/downloads/Miustone/ADSD/total?label=Downloads&color=00AA55)](https://github.com/Miustone/ADSD/releases)
-[![Engine](https://img.shields.io/badge/Engine-AROMA--Next%20V26.11--RC4-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
+[![Engine](https://img.shields.io/badge/Engine-ANI%20V26.11--RC5-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
 [![Architectures](https://img.shields.io/badge/Arch-arm64--v8a%20%7C%20armeabi--v7a-222222)](#downloads--usage)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
 
@@ -17,9 +17,9 @@
 
 ---
 
-**AROMA Dynamic Systemless Debloater** scans your live Android device at flash time, detects **every system app across all Android & OEM partitions**, separates user-visible **Launcher apps** from **non-launcher background & core system apps** with explicit color-coded warnings, and generates a clean, **100% systemless** overlay module for **Magisk**, **KernelSU**, and **APatch** — without hardcoded app lists and without ever writing to read-only `EROFS` / `dm-verity` partitions.
+**AROMA Dynamic Systemless Debloater (`ADSD`)** scans your live Android device at flash time, detects **every system app across all Android & OEM partitions**, separates user-visible **Launcher apps** from **non-launcher background & core system apps** with explicit color-coded warnings, and generates a clean, **100% systemless** overlay module for **Magisk**, **KernelSU**, and **APatch** — without hardcoded app lists and without ever writing to read-only `EROFS` / `dm-verity` partitions.
 
-Powered by **[AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer)**, a single flashable ZIP delivers both a **60–120Hz Touch GUI** in Custom Recovery (**TWRP**, **OrangeFox**, **AERA Recovery**, **PitchBlack**) and a **native C Volume Key Selector** inside the **Magisk**, **KernelSU**, and **APatch** apps.
+Powered by **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miustone/AROMA-Next-Installer)**, a single flashable ZIP delivers both a modern **AMOLED Modern Material 3 You 60–120Hz Touch GUI** in Custom Recovery (**TWRP**, **OrangeFox**, **AERA Recovery**, **PitchBlack**) and an upgraded **native C Volume Key Selector** (with Back navigation & `--preset` support) inside the **Magisk**, **KernelSU**, and **APatch** apps — plus the integrated **AROMA-Next-Filemanager (`ANF`)** with 1-tap **Bootloop-Saver**.
 
 ---
 
@@ -99,7 +99,7 @@ Powered by **[AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA
   - **KernelSU & APatch:** OverlayFS `0:0` whiteouts (`mknod c 0 0`) with automatic `.replace` fallback — even when flashed from Custom Recovery.
   - **Non-Standard OEM Partitions:** Automatically generates a lightweight `post-fs-data.sh` bind-mount helper for partitions without a `/system/<part>` symlink.
 - **Persistent State (`debloat.list`) & 1-Tap Restore:** Re-flashing the ZIP automatically loads your active debloat list with `[ACTIVE]` badges pre-checked so you can restore individual apps, add more apps, or pick **Reset All Debloats** to restore everything cleanly.
-- **AROMA-Next V26.11-RC4 Dual-Mode Engine:** Ships with **Google Sans** + 6 additional SIL OFL fonts, **Black & White** default theme + 6 live themes, 5 VSYNC-locked 60–120Hz transitions (**Fade** default), integrated **AROMA-Next-Filemanager** (3-Dot Menu → `Filemanager` for instant recovery module toggling), and automatic `BOOTMODE=1` Volume Key Selector.
+- **Powered by `ANI` V26.11-RC5 & `ANF`:** Ships with the new **AMOLED Modern** Material 3 You default theme (**Monochrome White** default + **8 Live Accent Colors**), **17 redesigned Material 3 icons**, **1-tap stay-open Appearance Bottom Sheet** (8 themes, 8 accents, 7 SIL OFL fonts, 5 VSYNC transitions), punch-hole-safe **Top Status Bar** (clock + active A/B slot + battery), ~250 KB **lossless PNG screenshots** (`Vol-Down + Power`), fixed Linux MT Type-B touch scrolling, integrated **AROMA-Next-Filemanager (`ANF`)** with 1-tap **Bootloop-Saver (Disable ALL Modules)** & Quick Reboot, and upgraded `BOOTMODE=1` Volume Key Selector (with `<- Go Back` & `--preset`).
 
 ---
 
@@ -113,7 +113,7 @@ Every detected APK on every partition is automatically grouped and labeled into 
 | **Background Apps** | **`[!]`** *(Amber)* | **Not in the launcher** — background services, agents, providers, and companion apps without a launcher icon. | **Caution:** Often relied upon by Android or other apps. Triggers an amber confirmation dialog before applying. |
 | **Critical System Apps** | **`[!!]`** *(Red)* | Core system UIDs (`android.uid.system`, `phone`, `systemui`, `bluetooth`, `nfc`, `networkstack`, `shell`, `se`), Home launchers, keyboards (IME), RRO overlays, WebView, GMS core, and essential system services. | **Bootloop / Crash Risk:** Triggers a red critical confirmation dialog before applying. |
 
-> **Zero Permanent Risk:** Even if you remove a background or critical app and experience crashes or a bootloop, no partition is ever modified. Simply disable or remove **`AROMA Dynamic Systemless Debloater`** in Magisk / KernelSU / APatch — or open **3-Dot Menu → `Filemanager` → `Modules`** directly inside Recovery!
+> **Zero Permanent Risk:** Even if you remove a background or critical app and experience crashes or a bootloop, no partition is ever modified. Simply disable or remove **`AROMA Dynamic Systemless Debloater`** in Magisk / KernelSU / APatch — or open **3-Dot Menu → `Filemanager` (`ANF`) → `Modules`** (or **`Tools` → `Bootloop-Saver: Disable ALL Modules`**) directly inside Recovery!
 
 ---
 

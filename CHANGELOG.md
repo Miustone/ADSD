@@ -4,6 +4,22 @@ All notable changes in **AROMA Dynamic Systemless Debloater** are documented bel
 
 ---
 
+## [v1.1-RC5] — 2026-11-27
+
+Engine upgrade to **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miustone/AROMA-Next-Installer)** & **[AROMA-Next-Filemanager (`ANF`)](https://github.com/Miustone/AROMA-Next-Installer)**.
+
+### Upgraded & Changed
+- **Upgraded Embedded Engine (`aroma_installer-arm64` & `aroma_installer-arm32`) to `ANI` V26.11-RC5:**
+  - Switched default theme from `blacknwhite` to **`AMOLED Modern`** (`theme("amoled");`) — pure `#000000` OLED black canvas, unified Material 3 rounded cards across every partition list/form/review screen, **Monochrome White** default highlight, **8 Live Accent Colors**, and **17 redesigned Material 3 You icons** (all 7 classic themes remain preserved).
+  - **1-Tap Stay-Open Live Appearance Bottom Sheet (`3-Dot → Appearance`):** Preview Themes, Accent Colors, Fonts, and Transitions live in-place without closing or losing scroll position.
+  - **Slim Punch-Hole-Safe Top Status Bar:** Displays live clock + active A/B slot + battery level above the title bar.
+  - **Lossless PNG Screenshots (`Vol-Down + Power`):** Encodes ~250 KB lossless PNGs via `libpng 1.6.59` instead of 9 MB BMPs.
+  - **Upgraded `ANF` Recovery Toolkit:** Adds 1-tap **Bootloop-Saver** (*Disable ALL / Re-Enable ALL Modules*), **ZIP Inspector & Extractor**, **Quick Reboot Menu** (*System / Recovery / Bootloader / Fastbootd*), `/tmp/recovery.log` backup, and Hardware Diagnostics export.
+  - **Upgraded `BOOTMODE=1` Volume Key Selector:** Adds step-back navigation (`<- Go Back` + `VOL-` long-press) and `--preset` unattended replay.
+  - **Fixed Linux MT Protocol Type-B Touch Scrolling:** Silky-smooth scrolling on modern high-Hz OLED panels (`synaptics_tcm_touch`), mutex-protected touch FIFO queue, automatic CRLF Edify stripping, and expanded `2048`-byte Alert/Confirm/About dialog buffers.
+
+---
+
 ## [v1.0-RC4] — 2026-11-27
 
 Initial release built on **[AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer)** (`arm64-v8a` + `armeabi-v7a`).
