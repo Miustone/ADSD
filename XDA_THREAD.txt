@@ -4,6 +4,20 @@
 
 [CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
 
+[SIZE=5][B][COLOR=#0099CC]Screenshots[/COLOR][/B][/SIZE] [COLOR=#7F8C8D](Pixel 7 Pro • OrangeFox R12.0 • Black & White Theme + Google Sans Default — Click thumbnails for full QHD+ resolution)[/COLOR]
+
+[SPOILER="Click to view Screenshots (8 Thumbnails — Full QHD+ on Click)"]
+[CENTER]
+[URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/01-welcome-scan.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/01-welcome-scan.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/02-partitions-filter.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/02-partitions-filter.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/03-system-apps.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/03-system-apps.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/04-system-ext-apps.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/04-system-ext-apps.png[/IMG][/URL]
+
+[URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/05-product-apps-p1.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/05-product-apps-p1.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/06-product-apps-p2.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/06-product-apps-p2.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/07-debloat-review.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/07-debloat-review.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/08-ready-to-install.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/08-ready-to-install.png[/IMG][/URL]
+
+[COLOR=#7F8C8D][SIZE=2]1. Welcome & Live Scan • 2. Partitions & Filter • 3. /system (Page 1/3) • 4. /system_ext (Page 1/2) • 5. /product (Page 1/5) • 6. /product (Page 2/5 & Warnings) • 7. Debloat Review • 8. Ready to Install[/SIZE][/COLOR]
+[/CENTER]
+[/SPOILER]
+
+[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
+
 [SIZE=5][B][COLOR=#0099CC]What is AROMA Dynamic Systemless Debloater?[/COLOR][/B][/SIZE]
 [B]AROMA Dynamic Systemless Debloater (ADSD)[/B] is a universal, zero-hardcoded-list debloater for Android 10–17+ ([ICODE]arm64-v8a[/ICODE] & [ICODE]armeabi-v7a[/ICODE]). Instead of relying on outdated static package lists, it scans your device's real partitions live at flash time, detects every installed system APK, clearly warns you about [B]background & core system apps that are not in the launcher[/B], and creates a clean [B][COLOR=#00AA55]100% systemless[/COLOR][/B] overlay module for [B]Magisk[/B], [B]KernelSU[/B], and [B]APatch[/B].
 
@@ -73,36 +87,6 @@ python build_zip.py
 
 # Run 4-stage automated test suite (ZIP audit, POSIX sh -n, mock Android 16 scan, customize.sh sim):
 python tests/test_debloater.py[/CODE]
-[/SPOILER]
-
-[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
-
-[SIZE=5][B][COLOR=#0099CC]Screenshots[/COLOR][/B][/SIZE] [COLOR=#7F8C8D](Pixel 7 Pro • OrangeFox R12.0 • Black & White Theme + Google Sans Default — Click thumbnails for full QHD+ resolution)[/COLOR]
-
-[SPOILER="Click to view Screenshots (8 Thumbnails — Full QHD+ on Click)"]
-[CENTER]
-[URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/01-welcome-scan.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/01-welcome-scan.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/02-partitions-filter.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/02-partitions-filter.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/03-system-apps.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/03-system-apps.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/04-system-ext-apps.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/04-system-ext-apps.png[/IMG][/URL]
-
-[URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/05-product-apps-p1.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/05-product-apps-p1.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/06-product-apps-p2.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/06-product-apps-p2.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/07-debloat-review.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/07-debloat-review.png[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/08-ready-to-install.png][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/08-ready-to-install.png[/IMG][/URL]
-
-[COLOR=#7F8C8D][SIZE=2]1. Welcome & Live Scan • 2. Partitions & Filter • 3. /system (Page 1/3) • 4. /system_ext (Page 1/2) • 5. /product (Page 1/5) • 6. /product (Page 2/5 & Warnings) • 7. Debloat Review • 8. Ready to Install[/SIZE][/COLOR]
-[/CENTER]
-[/SPOILER]
-
-[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
-
-[SIZE=5][B][COLOR=#0099CC]Changelog[/COLOR][/B][/SIZE]
-
-[SPOILER="Click to view Full Changelog"]
-[B][COLOR=#0099CC]v1.0-RC4 (2026-11-27)[/COLOR][/B]
-[LIST]
-[*][B]Initial Release[/B] powered by [B]AROMA-Next-Installer V26.11-RC4[/B] ([ICODE]arm64-v8a[/ICODE] + [ICODE]armeabi-v7a[/ICODE]).
-[*]Dynamic live app scanner across [ICODE]/system[/ICODE], [ICODE]/system_ext[/ICODE], [ICODE]/product[/ICODE], [ICODE]/vendor[/ICODE], [ICODE]/odm[/ICODE], and OEM partitions with automatic read-only Recovery mounting and symlink deduplication.
-[*]Multi-page per-partition AROMA UI (max 25 apps/page) with full Back navigation and persistent state ([ICODE]debloat.list[/ICODE] + [ICODE][ACTIVE][/ICODE] badges + Reset All Debloats).
-[*]3-tier risk classification ([ICODE][Launcher][/ICODE], [ICODE][!] Background App[/ICODE], [ICODE][!!] Critical System App[/ICODE]) with scrollable Review summary and safety confirmation dialogs.
-[*]100% Systemless backend for Magisk ([ICODE].replace[/ICODE]), KernelSU/APatch ([ICODE]0:0[/ICODE] whiteouts + Recovery auto-detect), and non-standard OEM partitions ([ICODE]post-fs-data.sh[/ICODE] bind-mount).
-[*]Verified live on Google Pixel 7 Pro ([ICODE]cheetah[/ICODE], Android 17, OrangeFox R12.0) — 218 apps scanned into 11 pages in ~24s.
-[/LIST]
 [/SPOILER]
 
 [CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
