@@ -224,12 +224,25 @@ fi
 # 6. Helper Functions: Critical App Watchlist, Manifest Analyzer, Escaping
 # ---------------------------------------------------------------------------
 sanitize_field() {
-  # Remove pipe, quotes, backslashes, CR/LF, angle brackets
-  printf '%s' "$1" | tr -d '\r\n|"' | sed 's/[\\<>]//g'
+  case "$1" in
+    *[\"\|\<\>\\]*)
+      printf '%s' "$1" | tr -d '\r\n|"' | sed 's/[\\<>]//g'
+      ;;
+    *)
+      printf '%s' "$1"
+      ;;
+  esac
 }
 
 edify_escape() {
-  printf '%s' "$1" | tr -d '\r\n' | sed 's/\\/\\\\/g; s/"/\\"/g'
+  case "$1" in
+    *[\"\\]*)
+      printf '%s' "$1" | tr -d '\r\n' | sed 's/\\/\\\\/g; s/"/\\"/g'
+      ;;
+    *)
+      printf '%s' "$1"
+      ;;
+  esac
 }
 
 # Check known critical Android / GMS / OEM core components
@@ -311,28 +324,26 @@ analyze_apk() {
 
   # Manifest AXML analysis (always in Recovery, or if PM didn't know the APK)
   if [ "$pm_matched" = "0" ] && [ -f "$apk" ]; then
-    local man="$TMP/man.tmp"
+    local flags=""
     if [ "$HAS_TR_NUL" = "1" ]; then
-      run_unzip_p "$apk" AndroidManifest.xml | run_tr_nul > "$man" 2>/dev/null || : > "$man"
+      flags="$(run_unzip_p "$apk" AndroidManifest.xml | run_tr_nul | grep -oE 'android\.intent\.category\.(LAUNCHER|LEANBACK_LAUNCHER)|android\.uid\.(system|phone|systemui|bluetooth|nfc|networkstack|shell|se)|targetPackage' 2>/dev/null | sort -u)"
     else
-      run_unzip_p "$apk" AndroidManifest.xml > "$man" 2>/dev/null || : > "$man"
+      flags="$(run_unzip_p "$apk" AndroidManifest.xml | grep -oE 'android\.intent\.category\.(LAUNCHER|LEANBACK_LAUNCHER)|android\.uid\.(system|phone|systemui|bluetooth|nfc|networkstack|shell|se)|targetPackage' 2>/dev/null | sort -u)"
     fi
 
-    if [ -s "$man" ]; then
-      if grep -qF "android.intent.category.LAUNCHER" "$man" 2>/dev/null || \
-         grep -qF "android.intent.category.LEANBACK_LAUNCHER" "$man" 2>/dev/null; then
-        APP_LAUNCHER=1
-      fi
-      grep -qF "android.intent.category.HOME" "$man" 2>/dev/null && is_home=1
-      grep -qF "android.view.InputMethod" "$man" 2>/dev/null && is_ime=1
-      if grep -qE "android\.uid\.(system|phone|systemui|bluetooth|nfc|networkstack|shell|se)" "$man" 2>/dev/null; then
-        is_core_uid=1
-      fi
-      if [ "$APP_LAUNCHER" = "0" ] && grep -qF "targetPackage" "$man" 2>/dev/null; then
-        is_overlay=1
-      fi
+    case "$flags" in
+      *android.intent.category.LAUNCHER*|*android.intent.category.LEANBACK_LAUNCHER*)
+        APP_LAUNCHER=1 ;;
+    esac
+    case "$flags" in
+      *android.uid.system*|*android.uid.phone*|*android.uid.bluetooth*|*android.uid.nfc*|*android.uid.networkstack*|*android.uid.shell*|*android.uid.se*)
+        is_core_uid=1 ;;
+    esac
+    if [ "$APP_LAUNCHER" = "0" ]; then
+      case "$flags" in
+        *targetPackage*) is_overlay=1 ;;
+      esac
     fi
-    rm -f "$man"
   fi
 
   # Classify risk tier (0=Launcher, 1=Background/Not in Launcher, 2=Critical)
@@ -416,10 +427,14 @@ scan_subdir() {
   fi
   printf '%s\n' "$rdir" >> "$SEEN_REALDIRS"
 
+  # Batch-compute sizes once for the whole subdir (massive speedup vs per-app du!)
+  local du_map="$TMP/du_map.tmp"
+  du -sk "$dir"/* 2>/dev/null > "$du_map" || : > "$du_map"
+
   local entry name apk kind size_kb canon_apk key is_ex
   for entry in "$dir"/*; do
     [ -e "$entry" ] || continue
-    name="$(basename "$entry")"
+    name="${entry##*/}"
 
     # Skip hidden files/dirs or Magisk .replace markers
     case "$name" in
@@ -439,16 +454,12 @@ scan_subdir() {
       done
       [ -n "$apk" ] || continue
       kind="dir"
-      size_kb="$(du -sk "$entry" 2>/dev/null | awk '{print $1}')"
-      [ -z "$size_kb" ] && size_kb=0
-      canon_apk="/${part}/${subdir}/${name}/$(basename "$apk")"
+      canon_apk="/${part}/${subdir}/${name}/${apk##*/}"
     elif [ -f "$entry" ]; then
       case "$name" in
         *.apk)
           apk="$entry"
           kind="file"
-          size_kb="$(du -sk "$entry" 2>/dev/null | awk '{print $1}')"
-          [ -z "$size_kb" ] && size_kb=0
           canon_apk="/${part}/${subdir}/${name}"
           ;;
         *) continue ;;
@@ -456,6 +467,9 @@ scan_subdir() {
     else
       continue
     fi
+
+    size_kb="$(awk -v e="$entry" '$2 == e { print $1; exit }' "$du_map" 2>/dev/null)"
+    [ -z "$size_kb" ] && size_kb=0
 
     key="${part}/${subdir}/${name}"
     if grep -qxF "$key" "$SEEN_APPS" 2>/dev/null; then

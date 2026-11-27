@@ -278,8 +278,8 @@ def test_end_to_end_simulation() -> None:
             utf16=True,
         )
         make_synthetic_apk(
-            sys_dir / "priv-app/MyCustomHome/MyCustomHome.apk",
-            ["com.oem.home", "android.intent.category.HOME", "android.intent.category.LAUNCHER"],
+            sys_dir / "priv-app/NexusLauncherRelease/NexusLauncherRelease.apk",
+            ["com.google.android.apps.nexuslauncher", "android.intent.category.HOME", "android.intent.category.LAUNCHER"],
             utf16=False,  # UTF-8 AXML test!
         )
 
@@ -364,7 +364,7 @@ def test_end_to_end_simulation() -> None:
         assert apps["Calculator"][6] == "0", "Calculator should be risk=0 (Launcher)"
         assert apps["CompanionService"][6] == "1", "CompanionService should be risk=1 (Background Warning)"
         assert apps["SystemUI"][6] == "2", "SystemUI MUST be risk=2 (Critical) despite LAUNCHER in <queries>!"
-        assert apps["MyCustomHome"][6] == "2", "Home Launcher MUST be risk=2 (Critical)!"
+        assert apps["NexusLauncherRelease"][6] == "2", "Home Launcher MUST be risk=2 (Critical)!"
         assert apps["VendorDiagAgent"][6] == "1", "VendorDiagAgent should be risk=1 (Background)"
         assert apps["VendorThemeOverlay"][6] == "2", "VendorThemeOverlay should be risk=2 (Critical RRO)"
         assert apps["OldMaskedBloat"][8] == "1", "OldMaskedBloat should be merged with existing=1!"
