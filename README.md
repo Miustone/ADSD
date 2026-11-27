@@ -33,41 +33,53 @@ Powered by **[AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA
     <tr>
       <td align="center">
         <a href="screenshots/01-welcome-scan.png">
-          <img src="screenshots/thumbs/01-welcome-scan.png" width="215" alt="Welcome & Live Scan Overview">
+          <img src="screenshots/thumbs/01-welcome-scan.png" width="185" alt="Welcome & Live Scan Overview">
         </a><br>
-        <sub><b>1. Welcome &amp; Live Scan Overview</b></sub>
+        <sub><b>1. Welcome &amp; Live Scan</b></sub>
       </td>
       <td align="center">
         <a href="screenshots/02-partitions-filter.png">
-          <img src="screenshots/thumbs/02-partitions-filter.png" width="215" alt="Partitions & Safety Filter">
+          <img src="screenshots/thumbs/02-partitions-filter.png" width="185" alt="Partitions & Safety Filter">
         </a><br>
-        <sub><b>2. Partitions &amp; Safety Filter</b></sub>
+        <sub><b>2. Partitions &amp; Filter</b></sub>
       </td>
       <td align="center">
-        <a href="screenshots/03-partition-apps.png">
-          <img src="screenshots/thumbs/03-partition-apps.png" width="215" alt="Per-Partition App List & Warnings">
+        <a href="screenshots/03-system-apps.png">
+          <img src="screenshots/thumbs/03-system-apps.png" width="185" alt="/system Page 1/3">
         </a><br>
-        <sub><b>3. Partition App List &amp; Warnings</b></sub>
+        <sub><b>3. /system (Page 1/3)</b></sub>
+      </td>
+      <td align="center">
+        <a href="screenshots/04-system-ext-apps.png">
+          <img src="screenshots/thumbs/04-system-ext-apps.png" width="185" alt="/system_ext Page 1/2">
+        </a><br>
+        <sub><b>4. /system_ext (Page 1/2)</b></sub>
       </td>
     </tr>
     <tr>
       <td align="center">
-        <a href="screenshots/04-review-summary.png">
-          <img src="screenshots/thumbs/04-review-summary.png" width="215" alt="Debloat Review Summary">
+        <a href="screenshots/05-product-apps-p1.png">
+          <img src="screenshots/thumbs/05-product-apps-p1.png" width="185" alt="/product Page 1/5">
         </a><br>
-        <sub><b>4. Debloat Review Summary</b></sub>
+        <sub><b>5. /product (Page 1/5)</b></sub>
       </td>
       <td align="center">
-        <a href="screenshots/05-warning-confirm.png">
-          <img src="screenshots/thumbs/05-warning-confirm.png" width="215" alt="Background & Critical Warning">
+        <a href="screenshots/06-product-apps-p2.png">
+          <img src="screenshots/thumbs/06-product-apps-p2.png" width="185" alt="/product Page 2/5 & Warnings">
         </a><br>
-        <sub><b>5. Background / Critical Confirmation</b></sub>
+        <sub><b>6. /product (Page 2/5)</b></sub>
       </td>
       <td align="center">
-        <a href="screenshots/06-finished.png">
-          <img src="screenshots/thumbs/06-finished.png" width="215" alt="Systemless Install Complete">
+        <a href="screenshots/07-debloat-review.png">
+          <img src="screenshots/thumbs/07-debloat-review.png" width="185" alt="Debloat Review Summary">
         </a><br>
-        <sub><b>6. Systemless Module Installed</b></sub>
+        <sub><b>7. Debloat Review</b></sub>
+      </td>
+      <td align="center">
+        <a href="screenshots/08-ready-to-install.png">
+          <img src="screenshots/thumbs/08-ready-to-install.png" width="185" alt="Ready to Install">
+        </a><br>
+        <sub><b>8. Ready to Install</b></sub>
       </td>
     </tr>
   </table>
