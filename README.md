@@ -171,9 +171,27 @@ Every detected APK on every partition is automatically grouped and labeled into 
 
 ---
 
-## Building & Testing
+## Zero-Bloat CI Magic (`aroma-next-action`) & Local Building
 
-GitHub Actions automatically packages ADSD using **[`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action)** (fetching the latest **ANI** binaries, themes, fonts, and Material 3 icons on the fly — zero ~5 MB binaries committed to this repository!).
+Notice that `module/` in this repository contains **only 6 pure source files** (`module.prop`, `customize.sh`, `aroma-config`, and the 3 `debloat-*.sh` scripts) — **zero ~6 MB `ANI` binaries, zero fonts, and zero theme PNGs are committed to Git!**
+
+```text
+  ADSD/module/ (6 pure source files!)           Miustone/AROMA-Next-Installer (Release)
+  ├─ module.prop & customize.sh                 ├─ arm64-v8a & armeabi-v7a ANI+ANF binaries
+  ├─ META-INF/.../aroma-config                  ├─ AMOLED Modern + 7 Classic Themes
+  └─ META-INF/.../debloat-{scan,gen,summary}.sh ├─ 17 Material 3 Icons + 7 SIL OFL Fonts
+                         │                      └─ Magisk/KSU/APatch dispatcher & mod-lib
+                         └──────────┬───────────┘
+                                    ▼
+                  [ Miustone/aroma-next-action@v1 (template: magisk) ]
+                   + 4-Stage Automated Test Suite (tests/test_debloater.py)
+                                    │
+                                    ▼
+         dist/AROMA-Dynamic-Systemless-Debloater.zip  (292 entries, ready to flash!)
+```
+
+- **277 Vendored Files Eliminated:** Every push & release runs **[`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action)** in [`.github/workflows/release.yml`](.github/workflows/release.yml), dynamically merging the latest `ANI` + `ANF` release with our 6 ADSD files, normalizing LF line endings & Unix `0755/0644` permissions, and verifying the resulting ZIP end-to-end.
+- **Automatic Engine Upgrades:** Whenever `AROMA-Next-Installer` ships new DRM/KMS display fixes, Material 3 UI improvements, or `ANF` tools, ADSD picks them up automatically on the next build — zero manual binary copying!
 
 ```bash
 # Build dist/AROMA-Dynamic-Systemless-Debloater.zip locally
