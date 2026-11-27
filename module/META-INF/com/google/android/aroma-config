@@ -1,0 +1,188 @@
+###
+# AROMA-Next Dynamic Systemless Debloater (RC4 Engine)
+# Works in Custom Recovery (60-120Hz Touch GUI, BOOTMODE=0)
+# AND in Magisk / KernelSU / APatch App (Native Volume Key Selector, BOOTMODE=1)
+###
+
+ini_set("rom_name",    "AROMA Dynamic Debloater");
+ini_set("rom_version", "1.0 (RC4)");
+ini_set("rom_author",  "AROMA-Next Community");
+ini_set("rom_device",  "Universal arm64/arm32");
+ini_set("rom_date",    "2026");
+
+anisplash(
+  2,
+  "splash/a1", 350,
+  "splash/a2", 25,
+  "splash/a3", 25,
+  "splash/a4", 25,
+  "splash/a5", 25,
+  "splash/a6", 25
+);
+
+fontresload("0", "ttf/GoogleSans-Regular.ttf;ttf/Roboto-Regular.ttf;ttf/DroidSansFallback.ttf;", "12");
+fontresload("1", "ttf/GoogleSans-Regular.ttf;ttf/Roboto-Regular.ttf;ttf/DroidSansFallback.ttf;", "14");
+
+theme("blacknwhite");
+ini_set("transition", "fade");
+loadlang("langs/de.lang");
+
+ini_set("text_next", "Weiter");
+ini_set("text_back", "Zurueck");
+ini_set("text_yes",  "Ja");
+ini_set("text_no",   "Nein");
+
+# ----------------------------------------------------------------------------
+# Step 0: Scan all Android partitions & classify Launcher vs. Background Apps
+# ----------------------------------------------------------------------------
+pleasewait("Scanne Android-Partitionen & analysiere System-Apps...");
+ziptotmp("META-INF/com/google/android/debloat-scan.sh",      "debloat-scan.sh");
+ziptotmp("META-INF/com/google/android/debloat-gen-pages.sh", "debloat-gen-pages.sh");
+ziptotmp("META-INF/com/google/android/debloat-summary.sh",   "debloat-summary.sh");
+exec("/sbin/sh", "/tmp/aroma/debloat-scan.sh");
+
+if prop("scan.prop", "can_modify") != "1" then
+  alert(
+    "Umgebungshinweis",
+    "<b>Kein Root-Manager (/data/adb) gefunden!</b>\n\n" +
+    "- Magisk / KernelSU / APatch fehlt oder /data ist in der Recovery verschluesselt.\n" +
+    "- Der Debloater laeuft im <b>Vorschaumodus</b>.\n\n" +
+    "Entschluessele /data in der Recovery oder flashe die ZIP direkt in der Magisk-, KernelSU- oder APatch-App.",
+    "@alert"
+  );
+endif;
+
+# ----------------------------------------------------------------------------
+# Step 1: Welcome & Live Scan Overview
+# ----------------------------------------------------------------------------
+viewbox(
+  "Dynamic Systemless Debloater",
+  "<b>" + prop("scan.prop", "device_info") + "</b>\n" +
+  "<b>Ziel:</b> <#selectbg_g>" + prop("scan.prop", "env_summary") + "</#>\n\n" +
+  "<b>Live-Scan Ergebnis:</b>\n" +
+  "• Erkannte Apps gesamt: <b>" + prop("scan.prop", "total_apps") + "</b> (" + prop("scan.prop", "part_count") + " Partitionen)\n" +
+  "• Launcher-Apps (sicherer): <b>" + prop("scan.prop", "total_launcher") + "</b>\n" +
+  "• <#D97706>[!] Hintergrund-Apps (nicht im Launcher):</#> <b>" + prop("scan.prop", "total_bg") + "</b>\n" +
+  "• <#DC2626>[!!] Kritische System-Apps:</#> <b>" + prop("scan.prop", "total_crit") + "</b>\n" +
+  "• Bereits systemless entfernt: <b>" + prop("scan.prop", "total_existing") + "</b>\n\n" +
+  "<b>Partitionen:</b> " + prop("scan.prop", "part_summary") + "\n\n" +
+  "<i>100% Systemless (Magisk .replace / KSU & APatch Whiteout). Keine Partition wird dauerhaft veraendert.</i>",
+  "@welcome"
+);
+
+# Abort cleanly if no apps were found at all
+if prop("scan.prop", "total_apps") == "0" then
+  eval(readtmpfile("part_select.edify"));
+  exit();
+endif;
+
+# ----------------------------------------------------------------------------
+# Step 2: Scope & Partition Selection (Dynamic)
+# ----------------------------------------------------------------------------
+gotolabel("part_select_step");
+
+eval(readtmpfile("part_select.edify"));
+
+# Generate per-partition paginated Edify forms based on selected scope & partitions
+pleasewait("Erstelle App-Listen nach Partitionen...");
+exec("/sbin/sh", "/tmp/aroma/debloat-gen-pages.sh");
+
+# ----------------------------------------------------------------------------
+# Step 3: Dynamic Multi-Page App Selection Split by Partition
+# ----------------------------------------------------------------------------
+eval(readtmpfile("pages_master.edify"));
+
+# ----------------------------------------------------------------------------
+# Step 4: Collect Selections, Show Review & Safety Warnings
+# ----------------------------------------------------------------------------
+pleasewait("Pruefe Auswahl & erstelle Uebersicht...");
+exec("/sbin/sh", "/tmp/aroma/debloat-summary.sh");
+
+textbox(
+  "Debloat Uebersicht",
+  "Ausgewaehlt: " + prop("summary.prop", "total_sel") + " Apps (" + prop("summary.prop", "total_size_str") + ") — " +
+  prop("summary.prop", "bg_sel") + " Hintergrund [!], " + prop("summary.prop", "crit_sel") + " Kritisch [!!]",
+  "@info",
+  readtmpfile("summary.txt")
+);
+
+# Strong confirmation if ANY Critical System App was selected
+if prop("summary.prop", "crit_sel") != "0" then
+  if confirm(
+    "KRITISCHE WARNUNG!",
+    "<b><#DC2626>Du hast " + prop("summary.prop", "crit_sel") + " kritische System-App(s)</#></b>" +
+    " (und " + prop("summary.prop", "bg_sel") + " Hintergrund-App(s)) ausgewaehlt, die <b>NICHT im Launcher</b> sind!\n\n" +
+    "Das Entfernen kritischer System- oder Hintergrund-Apps kann zu Abstuerzen, fehlenden Funktionen oder einem Bootloop fuehren.\n\n" +
+    "<i>Hinweis: Da alles systemless erfolgt, kannst du das Modul im Notfall per Recovery/Filemanager wieder deaktivieren.</i>\n\n" +
+    "Wirklich mit dieser Auswahl fortfahren?",
+    "@alert",
+    "Ja, trotzdem entfernen",
+    "Zurueck zur Auswahl"
+  ) == "no" then
+    goto("part_select_step");
+  endif;
+else
+  # Warning confirmation if Background Apps (not in Launcher) were selected
+  if prop("summary.prop", "bg_sel") != "0" then
+    if confirm(
+      "Warnung: Hintergrund-Apps",
+      "<b><#D97706>Du hast " + prop("summary.prop", "bg_sel") + " Hintergrund-App(s) ausgewaehlt</#></b>, " +
+      "die <b>nicht im Launcher</b> erscheinen.\n\n" +
+      "Hintergrund-Apps stellen oft Dienste fuer andere Apps oder das System bereit und sollten nur entfernt werden, wenn du genau weisst, wofuer sie zustaendig sind.\n\n" +
+      "Diese Apps wirklich systemless entfernen?",
+      "@alert",
+      "Ja, entfernen",
+      "Zurueck zur Auswahl"
+    ) == "no" then
+      goto("part_select_step");
+    endif;
+  endif;
+endif;
+
+# ----------------------------------------------------------------------------
+# Step 5: Confirm & Run Systemless Module Installation
+# ----------------------------------------------------------------------------
+ini_set("text_next", "Jetzt anwenden");
+ini_set("icon_next", "@installbutton");
+
+viewbox(
+  "Bereit zur Installation",
+  "<b>Systemless Debloat-Modul erzeugen:</b>\n\n" +
+  "• Ausgewaehlte Apps: <b>" + prop("summary.prop", "total_sel") + "</b> (" + prop("summary.prop", "total_size_str") + ")\n" +
+  "• Launcher-Apps: <b>" + prop("summary.prop", "launcher_sel") + "</b>\n" +
+  "• Hintergrund-Apps [!]: <b>" + prop("summary.prop", "bg_sel") + "</b>\n" +
+  "• Kritische Apps [!!]: <b>" + prop("summary.prop", "crit_sel") + "</b>\n\n" +
+  "Tippe auf <b>Jetzt anwenden</b>, um das Systemless-Modul sicher zu erzeugen.",
+  "@install"
+);
+
+ini_set("text_next", "Weiter");
+ini_set("icon_next", "@next");
+
+setvar("retstatus",
+  install(
+    "Systemless Debloater installieren",
+    "Erzeuge Magisk / KernelSU / APatch Overlay-Modul...",
+    "@install",
+    "Installation abgeschlossen! Tippe auf Weiter."
+  )
+);
+
+ini_set("text_next", "Fertig");
+ini_set("icon_next", "@finish");
+
+checkviewbox(
+  "Abgeschlossen",
+  "<#selectbg_g><b>Systemless Debloat abgeschlossen!</b></#>\n\n" +
+  "Deine Auswahl wird nach dem naechsten Neustart aktiv.\n\n" +
+  "• Um spaeter Apps wiederherzustellen oder weitere zu entfernen, flashe diese ZIP einfach erneut.\n" +
+  "• Bei Problemen reicht es, das Modul <b>AROMA Dynamic Systemless Debloater</b> in Magisk/KernelSU/APatch (oder im AROMA Filemanager) zu deaktivieren.",
+  "@welcome",
+  "Geraet jetzt neu starten",
+  "0",
+  "reboot_it"
+);
+
+if getvar("reboot_it") == "1" then
+  reboot("onfinish");
+endif;

@@ -1,0 +1,6 @@
+id=aroma_dynamic_debloater
+name=AROMA Dynamic Systemless Debloater
+version=v1.0-RC4
+versionCode=100
+author=AROMA-Next Community
+description=Dynamischer Systemless Debloater (Magisk / KernelSU / APatch) mit AROMA-Next RC4 Touch GUI & Volume Key Selector.

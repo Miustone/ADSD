@@ -1,0 +1,12 @@
+﻿* text=auto eol=lf
+*.sh text eol=lf
+*.prop text eol=lf
+*.edify text eol=lf
+*.lang text eol=lf
+aroma-config text eol=lf
+update-binary text eol=lf
+magisk-installer text eol=lf
+*.png binary
+*.ttf binary
+*.zip binary
+aroma_installer-* binary
