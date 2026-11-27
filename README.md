@@ -1,42 +1,179 @@
-# AROMA Dynamic Systemless Debloater (AROMA-Next RC4)
+<div align="center">
 
-A **dynamic, 100% systemless Android debloater** powered by **[AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer)** for **Magisk**, **KernelSU**, and **APatch** (Android 10–17+, `arm64-v8a` & `armeabi-v7a`).
+# AROMA Dynamic Systemless Debloater
 
-## Features
+**Dynamic, 100% Systemless Android Debloater — Powered by [AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer) (`arm64-v8a` & `armeabi-v7a`) for Custom Recoveries and Magisk / KernelSU / APatch**
 
-- **Dynamic System App Discovery Across All Android Partitions:**
-  - Automatically scans `/system`, `/system_ext`, `/product`, `/vendor`, `/odm`, plus common OEM partitions (`/my_product`, `/my_stock`, `/my_heytap`, `/my_bigball`, `/my_preload`, `/my_region`, `/my_carrier`, `/mi_ext`, `/prism`, `/optics`, `/oem`).
-  - Automatically mounts dynamic partitions read-only in Custom Recovery and deduplicates symlinks/bind-mounts (`/system/product` vs. `/product`, `/system_root/system` vs. `/system`).
-- **Multi-Page App Lists Split by Partition:**
-  - Live **Partitions & Filter** screen showing exact app counts per partition.
-  - Each selected partition gets its own paginated AROMA screen(s) (up to 25 apps per page for smooth 60–120Hz touch scrolling and full Volume Key compatibility).
-- **Warnings for Non-Launcher Background & Critical System Apps:**
-  - Classifies every app live via Android `PackageManager` (`BOOTMODE=1`) or direct binary `AndroidManifest.xml` inspection (`BOOTMODE=0` in Custom Recovery):
-    - **`[Launcher]`** — User-visible launcher apps (`android.intent.category.LAUNCHER` / `LEANBACK_LAUNCHER`), safer to remove.
-    - **`[!] Background App`** (Amber) — **Not in launcher!** Explicitly flagged in item title, subtitle, review summary, and confirmation dialog.
-    - **`[!!] Critical System App`** (Red) — Core system UIDs (`android.uid.system`, `phone`, `systemui`, etc.), Home launchers, keyboards (IME), system overlays (RRO), and essential Android services with an explicit bootloop warning.
-  - Scrollable **Debloat Review** screen plus mandatory **safety confirmation dialogs** whenever background or critical apps are selected.
-- **100% Systemless & Fully Reversible:**
-  - **Magisk:** `.replace` directory masks under `$MODPATH/system/...`
-  - **KernelSU / APatch:** OverlayFS whiteouts (`mknod c 0 0`) with automatic `.replace` fallback (including Recovery installs).
-  - **OEM Partitions:** Safe `post-fs-data.sh` bind-mount helper for extra OEM partitions without `/system/<part>` symlinks.
-  - **Persistent State (`debloat.list`):** Re-flash anytime to see previously masked apps pre-checked (`[ACTIVE]`), toggle individual apps back on, or use **Reset All Debloats** to restore everything.
-- **Dual-Mode Engine (AROMA-Next RC4):**
-  - **Custom Recovery (`BOOTMODE=0` — TWRP / OrangeFox / AERA):** 60–120Hz Touch GUI with Google Sans & Black & White theme.
-  - **Magisk / KernelSU / APatch App (`BOOTMODE=1` & `EXIT 77`):** Native C Volume Key Selector driven by the exact same `aroma-config`.
+[![GitHub Release](https://img.shields.io/github/v/release/Miustone/AROMA-Dynamic-Systemless-Debloater?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater/releases)
+[![GitHub Downloads](https://img.shields.io/github/downloads/Miustone/AROMA-Dynamic-Systemless-Debloater/total?label=Downloads&color=00AA55)](https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater/releases)
+[![Engine](https://img.shields.io/badge/Engine-AROMA--Next%20V26.11--RC4-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
+[![Architectures](https://img.shields.io/badge/Arch-arm64--v8a%20%7C%20armeabi--v7a-222222)](#downloads--usage)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
 
-## Usage
+[Screenshots](#screenshots) • [Highlights](#highlights) • [Risk & Warning System](#3-tier-app-classification--safety-warnings) • [Downloads & Usage](#downloads--usage) • [Dual-Mode Engine](#dual-mode-engine-bootmode0-vs-bootmode1) • [Technical Architecture](#technical-architecture) • [Building & Testing](#building--testing) • [Changelog](CHANGELOG.md)
 
-1. Copy **`dist/AROMA-Dynamic-Systemless-Debloater.zip`** to your Android device.
-2. Flash it in **Custom Recovery** (Touch GUI) or in the **Magisk / KernelSU / APatch app** (Volume Key mode).
-3. Pick your filter and partitions, toggle apps on the per-partition pages, review the summary, and apply.
-4. Reboot your device.
+</div>
 
-## Build & Test
+---
+
+**AROMA Dynamic Systemless Debloater** scans your live Android device at flash time, detects **every system app across all Android & OEM partitions**, separates user-visible **Launcher apps** from **non-launcher background & core system apps** with explicit color-coded warnings, and generates a clean, **100% systemless** overlay module for **Magisk**, **KernelSU**, and **APatch** — without hardcoded app lists and without ever writing to read-only `EROFS` / `dm-verity` partitions.
+
+Powered by **[AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer)**, a single flashable ZIP delivers both a **60–120Hz Touch GUI** in Custom Recovery (**TWRP**, **OrangeFox**, **AERA Recovery**, **PitchBlack**) and a **native C Volume Key Selector** inside the **Magisk**, **KernelSU**, and **APatch** apps.
+
+---
+
+## Screenshots
+
+<p align="center">
+  <em>Captured on Google Pixel 7 Pro (Android 17) • OrangeFox R12.0 • Black &amp; White Theme + Google Sans Default — Click any screenshot for full QHD+ resolution</em>
+</p>
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="screenshots/01-welcome-scan.png">
+          <img src="screenshots/thumbs/01-welcome-scan.png" width="215" alt="Welcome & Live Scan Overview">
+        </a><br>
+        <sub><b>1. Welcome &amp; Live Scan Overview</b></sub>
+      </td>
+      <td align="center">
+        <a href="screenshots/02-partitions-filter.png">
+          <img src="screenshots/thumbs/02-partitions-filter.png" width="215" alt="Partitions & Safety Filter">
+        </a><br>
+        <sub><b>2. Partitions &amp; Safety Filter</b></sub>
+      </td>
+      <td align="center">
+        <a href="screenshots/03-partition-apps.png">
+          <img src="screenshots/thumbs/03-partition-apps.png" width="215" alt="Per-Partition App List & Warnings">
+        </a><br>
+        <sub><b>3. Partition App List &amp; Warnings</b></sub>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="screenshots/04-review-summary.png">
+          <img src="screenshots/thumbs/04-review-summary.png" width="215" alt="Debloat Review Summary">
+        </a><br>
+        <sub><b>4. Debloat Review Summary</b></sub>
+      </td>
+      <td align="center">
+        <a href="screenshots/05-warning-confirm.png">
+          <img src="screenshots/thumbs/05-warning-confirm.png" width="215" alt="Background & Critical Warning">
+        </a><br>
+        <sub><b>5. Background / Critical Confirmation</b></sub>
+      </td>
+      <td align="center">
+        <a href="screenshots/06-finished.png">
+          <img src="screenshots/thumbs/06-finished.png" width="215" alt="Systemless Install Complete">
+        </a><br>
+        <sub><b>6. Systemless Module Installed</b></sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+## Highlights
+
+- **Zero Hardcoded Lists — 100% Live Device Discovery:** Automatically mounts dynamic Android partitions read-only in Custom Recovery and discovers every installed APK across `/system`, `/system_ext`, `/product`, `/vendor`, `/odm`, plus OEM partitions (`/my_product`, `/my_stock`, `/my_heytap`, `/my_bigball`, `/my_preload`, `/my_region`, `/my_carrier`, `/mi_ext`, `/prism`, `/optics`, `/oem`) with automatic symlink deduplication.
+- **Multi-Page App Lists Split by Partition:** Choose your filter mode and which partitions to browse on the dynamic **Partitions & Filter** screen. Every selected partition opens on its own smoothly paginated AROMA screens (up to **25 apps per page** for silky 60–120Hz scrolling and full Volume Key compatibility).
+- **Smart Launcher vs. Background App Detection & Warnings:** Analyzes every app via Android's `PackageManager` (`BOOTMODE=1`) or direct binary `AndroidManifest.xml` (UTF-16LE & UTF-8) inspection (`BOOTMODE=0` in Recovery) to clearly warn against removing non-launcher background and core system apps.
+- **Safety Review & Confirmation Gates:** Displays a scrollable **Debloat Review** summary before applying and triggers an explicit **confirmation dialog** whenever any non-launcher `[!]` background app or `[!!]` critical system app is checked (with 1-tap jump back to edit your selection).
+- **100% Systemless & Effortlessly Reversible:**
+  - **Magisk:** Standard `.replace` directory masks under `$MODPATH/system/...`
+  - **KernelSU & APatch:** OverlayFS `0:0` whiteouts (`mknod c 0 0`) with automatic `.replace` fallback — even when flashed from Custom Recovery.
+  - **Non-Standard OEM Partitions:** Automatically generates a lightweight `post-fs-data.sh` bind-mount helper for partitions without a `/system/<part>` symlink.
+- **Persistent State (`debloat.list`) & 1-Tap Restore:** Re-flashing the ZIP automatically loads your active debloat list with `[ACTIVE]` badges pre-checked so you can restore individual apps, add more apps, or pick **Reset All Debloats** to restore everything cleanly.
+- **AROMA-Next V26.11-RC4 Dual-Mode Engine:** Ships with **Google Sans** + 6 additional SIL OFL fonts, **Black & White** default theme + 6 live themes, 5 VSYNC-locked 60–120Hz transitions (**Fade** default), integrated **AROMA-Next-Filemanager** (3-Dot Menu → `Filemanager` for instant recovery module toggling), and automatic `BOOTMODE=1` Volume Key Selector.
+
+---
+
+## 3-Tier App Classification & Safety Warnings
+
+Every detected APK on every partition is automatically grouped and labeled into one of three risk tiers:
+
+| Tier | Badge | Detection Logic | Guidance |
+| :--- | :--- | :--- | :--- |
+| **Launcher Apps** | `[Launcher]` | Declares `android.intent.category.LAUNCHER` or `LEANBACK_LAUNCHER` and is not a core system dependency. | Generally safer to remove (user-visible apps in the app drawer). |
+| **Background Apps** | **`[!]`** *(Amber)* | **Not in the launcher** — background services, agents, providers, and companion apps without a launcher icon. | **Caution:** Often relied upon by Android or other apps. Triggers an amber confirmation dialog before applying. |
+| **Critical System Apps** | **`[!!]`** *(Red)* | Core system UIDs (`android.uid.system`, `phone`, `systemui`, `bluetooth`, `nfc`, `networkstack`, `shell`, `se`), Home launchers, keyboards (IME), RRO overlays, WebView, GMS core, and essential system services. | **Bootloop / Crash Risk:** Triggers a red critical confirmation dialog before applying. |
+
+> **Zero Permanent Risk:** Even if you remove a background or critical app and experience crashes or a bootloop, no partition is ever modified. Simply disable or remove **`AROMA Dynamic Systemless Debloater`** in Magisk / KernelSU / APatch — or open **3-Dot Menu → `Filemanager` → `Modules`** directly inside Recovery!
+
+---
+
+## Downloads & Usage
+
+**GitHub Releases:** [Releases](https://github.com/Miustone/AROMA-Dynamic-Systemless-Debloater/releases)
+
+1. Download **`AROMA-Dynamic-Systemless-Debloater.zip`** and copy it to your device.
+2. Flash it in **Custom Recovery** (TWRP / OrangeFox / AERA → full **60–120Hz Touch GUI**) or inside the **Magisk / KernelSU / APatch** app (automatic **Volume Key Selector**).
+3. Wait a few seconds while AROMA scans your device's partitions and classifies all installed apps.
+4. Pick your **App Filter** (*All Apps with warnings*, *Launcher Apps Only*, or *Reset All Debloats*) and check which **Partitions** to browse.
+5. Select the apps you want to mask on each partition's pages, inspect the **Debloat Review**, confirm any warnings, and tap **Apply Now**.
+6. Reboot your device. Flash the same ZIP again anytime to edit or restore apps!
+
+### Verified Devices & Recoveries
+
+| Device | Android | Recovery / Root | Scan Result | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Google Pixel 7 Pro** (`cheetah`) | Android 17 | OrangeFox R12.0 (`exynos-drm` Atomic KMS) + Magisk | 218 apps across 4 partitions (`/system`, `/system_ext`, `/product`, `/vendor`) → 11 pages | Verified |
+
+> Tested on another device, OEM ROM, or recovery? Feedback and `/tmp/recovery.log` reports are always welcome via GitHub Issues!
+
+---
+
+## Dual-Mode Engine (`BOOTMODE=0` vs. `BOOTMODE=1`)
+
+| Environment | UI Mode | App Classification Source | Default Filter |
+| :--- | :--- | :--- | :--- |
+| **Custom Recovery (`BOOTMODE=0`)** | 60–120Hz Touch GUI (`aroma_installer-arm64/32`) | Direct binary `AndroidManifest.xml` (UTF-16LE / UTF-8) scan + critical system watchlist | All Apps (Launcher + Background with warnings) |
+| **Magisk / KernelSU / APatch App (`BOOTMODE=1`)** | Native C Volume Key Selector (`--volkey --config-only`) | Live Android `PackageManager` (`cmd package` / `pm`) + AXML fallback for Play-updated apps | Launcher Apps Only *(switchable to All Apps)* |
+| **Locked Recovery Display (`EXIT 77`)** | Automatic fallback to `--volkey` | Direct binary `AndroidManifest.xml` scan | Same single `aroma-config` |
+
+---
+
+## Technical Architecture
+
+<details>
+<summary><b>How Dynamic Multi-Page Edify Generation & Systemless Masking Work (Click to expand)</b></summary>
+
+1. **Runtime Partition & APK Scanner (`debloat-scan.sh`):**
+   - Mounts unmounted dynamic partitions read-only in Recovery and deduplicates symlinks via `cd -P && pwd` and canonical `partition/subdir/name` keys.
+   - Uses batch `du -sk` per app directory and single-pass `busybox unzip -p ... AndroidManifest.xml | tr -d '\000'` extraction to classify 200+ APKs quickly without bashisms (100% POSIX `sh` / BusyBox `ash` / Android `mksh` compatible).
+   - Writes `$AROMA_TMP/apps.db` (`a0001..aNNNN`), `$AROMA_TMP/scan.prop`, and dynamically emits `$AROMA_TMP/part_select.edify`.
+   - Guarded by `$AROMA_TMP/scan.done` so navigating **Back** or switching **Themes / Fonts** live never triggers a re-scan.
+
+2. **Dynamic Paginated Page Generator (`debloat-gen-pages.sh`):**
+   - Splits each selected partition into pages of at most **25 apps** (`page_01.edify`, `page_02.edify`, ...) referenced by `pages_master.edify` via AROMA-Next RC4's `eval(readtmpfile(...))`.
+   - Respects every AROMA-Next C engine buffer limit (`MAX_FILE_GETPROP_SIZE = 65536`, `title[64]`, `desc[128]`, `iid[32]`, and `avk_form` 64-item group cap) so color markup tags never truncate and back-navigation preserves exact `func_pos` & per-page `p_<part>_<page>.prop` state.
+
+3. **Risk Aggregator & Systemless Installer (`debloat-summary.sh` & `customize.sh`):**
+   - Aggregates all `p_*.prop` files against `apps.db`, preserves previously debloated entries on skipped partitions (unless *Reset All Debloats* is chosen), and generates `$AROMA_TMP/selected_apps.db`, `summary.prop`, and `summary.txt`.
+   - Applies standard partition removals through `aroma-mod-lib.sh` (`aroma_mod_delete`) with Recovery KernelSU/APatch auto-detection, generates `post-fs-data.sh` bind-mounts for extra OEM partitions, writes `debloat.list` + `debloated_apps.txt`, and dynamically updates `module.prop` with the active masked app count.
+
+</details>
+
+---
+
+## Building & Testing
 
 ```bash
+# Build dist/AROMA-Dynamic-Systemless-Debloater.zip (enforces LF & Unix 0755/0644 perms)
 python build_zip.py
+
+# Run full automated verification suite (ZIP audit, POSIX sh -n, 39-APK mock Android 16 scan,
+# Edify parser & C buffer limit checks, and customize.sh systemless simulation)
 python tests/test_debloater.py
 ```
 
-Outputs `dist/AROMA-Dynamic-Systemless-Debloater.zip` with strict LF line endings and Unix `0755`/`0644` permissions.
+---
+
+## License & Credits
+
+Licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)). See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+- **2026** Miustone — **AROMA Dynamic Systemless Debloater** & **[AROMA-Next-Installer](https://github.com/Miustone/AROMA-Next-Installer)** (XDA & GitHub: [Miustone](https://github.com/Miustone))
+- **2013** Ahmad Amarullah (`amarullz`) — Original AROMA Installer ([amarullz/AROMA-Installer](https://github.com/amarullz/AROMA-Installer))

@@ -6,7 +6,7 @@
 
 ini_set("rom_name",    "AROMA Dynamic Debloater");
 ini_set("rom_version", "1.0 (RC4)");
-ini_set("rom_author",  "AROMA-Next Community");
+ini_set("rom_author",  "Miustone");
 ini_set("rom_device",  "Universal arm64/arm32");
 ini_set("rom_date",    "2026");
 
