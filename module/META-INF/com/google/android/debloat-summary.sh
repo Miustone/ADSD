@@ -47,14 +47,14 @@ total_size_str=0 KB
 restore_all=1
 EOF
   cat > "$SUM_TXT" <<'EOF'
-MODUS: ALLE DEBLOATS ZURUECKSETZEN (RESTORE ALL)
-================================================
+MODE: RESET ALL DEBLOATS (RESTORE ALL)
+======================================
 
-Alle zuvor durch dieses Modul systemless ausgeblendeten
-Apps werden beim naechsten Neustart wiederhergestellt.
+All apps previously masked by this module will be
+restored automatically on the next reboot.
 
-Es werden 0 Apps entfernt. Das Modul bleibt leer bzw.
-entfernt alle bisherigen .replace / Whiteout-Eintraege.
+0 apps will be removed. All existing .replace / whiteout
+entries will be cleared from the module.
 EOF
   exit 0
 fi
@@ -109,7 +109,7 @@ if [ -s "$APPS_DB" ]; then
       [ "$was_preserved" = "1" ] && preserved_sel=$((preserved_sel + 1))
 
       note=""
-      [ "$was_preserved" = "1" ] && note=" (beibehalten)"
+      [ "$was_preserved" = "1" ] && note=" (preserved)"
       sz="$(format_mb "$r_kb")"
       line="  - /${r_part}/${r_sub}/${r_name} (${sz})${note}"
 
@@ -120,11 +120,11 @@ if [ -s "$APPS_DB" ]; then
           ;;
         1)
           bg_sel=$((bg_sel + 1))
-          printf '%s\n    -> WARNUNG: Hintergrund-App (nicht im Launcher!)\n' "$line" >> "$LIST_BG"
+          printf '%s\n    -> WARNING: Background app (not in launcher!)\n' "$line" >> "$LIST_BG"
           ;;
         *)
           crit_sel=$((crit_sel + 1))
-          printf '%s\n    -> KRITISCH: %s (Bootloop-Risiko!)\n' "$line" "$r_reason" >> "$LIST_CRIT"
+          printf '%s\n    -> CRITICAL: %s (bootloop risk!)\n' "$line" "$r_reason" >> "$LIST_CRIT"
           ;;
       esac
     fi
@@ -147,43 +147,43 @@ EOF
 
 # Build scrollable summary report (capped cleanly well under 64 KB)
 {
-  printf 'DEBLOAT ZUSAMMENFASSUNG (SYSTEMLESS)\n'
-  printf '====================================\n'
-  printf 'Ausgewaehlte Apps gesamt : %d (%s)\n' "$total_sel" "$size_str"
-  printf '  Launcher-Apps          : %d\n' "$launcher_sel"
-  printf '  Hintergrund-Apps [!]   : %d\n' "$bg_sel"
-  printf '  Kritische Apps   [!!]  : %d\n' "$crit_sel"
+  printf 'SYSTEMLESS DEBLOAT SUMMARY\n'
+  printf '==========================\n'
+  printf 'Total selected apps  : %d (%s)\n' "$total_sel" "$size_str"
+  printf '  Launcher apps      : %d\n' "$launcher_sel"
+  printf '  Background [!]     : %d\n' "$bg_sel"
+  printf '  Critical   [!!]    : %d\n' "$crit_sel"
   if [ "$preserved_sel" -gt 0 ]; then
-    printf '  Aus vorherigem Modul   : %d beibehalten\n' "$preserved_sel"
+    printf '  From previous run  : %d preserved\n' "$preserved_sel"
   fi
   printf '\n'
 
   if [ "$total_sel" -eq 0 ]; then
-    printf 'Keine Apps zum Entfernen ausgewaehlt.\n'
-    printf 'Bei Fortfahren wird ein leeres Modul installiert\n'
-    printf '(alle System-Apps bleiben aktiv bzw. werden wiederhergestellt).\n'
+    printf 'No apps selected for removal.\n'
+    printf 'Continuing will install an empty module\n'
+    printf '(all system apps remain active / restored).\n'
   else
     if [ "$crit_sel" -gt 0 ]; then
-      printf '[!!] KRITISCHE SYSTEM-APPS (%d) - BOOTLOOP-RISIKO!\n' "$crit_sel"
-      printf '--------------------------------------------------\n'
+      printf '[!!] CRITICAL SYSTEM APPS (%d) - BOOTLOOP RISK!\n' "$crit_sel"
+      printf '------------------------------------------------\n'
       cat "$LIST_CRIT"
       printf '\n'
     fi
     if [ "$bg_sel" -gt 0 ]; then
-      printf '[!] HINTERGRUND-APPS (%d) - NICHT IM LAUNCHER!\n' "$bg_sel"
-      printf '----------------------------------------------\n'
+      printf '[!] BACKGROUND APPS (%d) - NOT IN LAUNCHER!\n' "$bg_sel"
+      printf '--------------------------------------------\n'
       cat "$LIST_BG"
       printf '\n'
     fi
     if [ "$launcher_sel" -gt 0 ]; then
-      printf '[OK] LAUNCHER-APPS (%d)\n' "$launcher_sel"
+      printf '[OK] LAUNCHER APPS (%d)\n' "$launcher_sel"
       printf '-----------------------\n'
       cat "$LIST_LNCH"
       printf '\n'
     fi
-    printf 'HINWEIS: Alle Aenderungen erfolgen 100%% SYSTEMLESS\n'
-    printf '(Magisk .replace / KernelSU & APatch Whiteout).\n'
-    printf 'Keine Partition wird dauerhaft veraendert.\n'
+    printf 'NOTE: All changes are 100%% SYSTEMLESS\n'
+    printf '(Magisk .replace / KernelSU & APatch whiteout).\n'
+    printf 'No system partition is permanently modified.\n'
   fi
 } | head -c 32000 > "$SUM_TXT"
 

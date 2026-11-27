@@ -1,41 +1,42 @@
 # AROMA Dynamic Systemless Debloater (AROMA-Next RC4)
 
-Ein **dynamischer Systemless-Debloater** auf Basis von **[AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer)** fuer **Magisk**, **KernelSU** und **APatch** (Android 10–16+, `arm64-v8a` & `armeabi-v7a`).
+A **dynamic, 100% systemless Android debloater** powered by **[AROMA-Next-Installer V26.11-RC4](https://github.com/Miustone/AROMA-Next-Installer)** for **Magisk**, **KernelSU**, and **APatch** (Android 10–17+, `arm64-v8a` & `armeabi-v7a`).
 
 ## Features
 
-- **Dynamische App-Erkennung ueber alle Android-Partitionen:**
-  - Erkennt automatisch alle installierten System-Apps auf `/system`, `/system_ext`, `/product`, `/vendor`, `/odm` sowie gaengigen OEM-Partitionen (`/my_product`, `/my_stock`, `/my_heytap`, `/my_bigball`, `/my_preload`, `/my_region`, `/my_carrier`, `/mi_ext`, `/prism`, `/optics`, `/oem`).
-  - Dedupliziert automatisch Symlinks/Bind-Mounts (`/system/product` vs. `/product`, `/system_root/system` vs. `/system`).
-- **Mehrseitige App-Listen nach Partitionen:**
-  - Eigener Auswahl-Bildschirm fuer **Filter & Partitionen** mit Live-App-Zaehlern.
-  - Jede gewaehlte Partition erhaelt eigene, fluessig scrollbare Seiten (max. 25 Apps pro Seite fuer 60–120Hz Touch-Performance & volle Volume-Key-Kompatibilitaet).
-- **Warnungen fuer Hintergrund- & System-Apps (nicht im Launcher):**
-  - Klassifiziert jede App live ueber Android `PackageManager` (`BOOTMODE=1`) bzw. direkte Binary-`AndroidManifest.xml`-Analyse (`BOOTMODE=0` in Custom Recovery):
-    - **`[Launcher]`** — Sichtbare Launcher-Apps (`android.intent.category.LAUNCHER` / `LEANBACK_LAUNCHER`), sicherer entfernbar.
-    - **`[!] Hintergrund-App`** (Amber) — **Nicht im Launcher!** Ausdrueckliche Warnung in Titel, Beschreibung und vor der Installation.
-    - **`[!!] Kritische System-App`** (Rot) — Core-System-UIDs (`android.uid.system`, `phone`, `systemui`, ...), Home-Launcher, Tastaturen (IME), Overlays (RRO) und zentrale Android-Dienste mit ausdruecklicher Bootloop-Warnung.
-  - Scrollbare **Debloat-Uebersicht** + zusaetzliche **Sicherheits-Bestaetigung**, sobald Hintergrund- oder kritische Apps markiert wurden.
-- **100% Systemless & Reversibel:**
-  - **Magisk:** `.replace`-Maskierung unter `$MODPATH/system/...`
-  - **KernelSU / APatch:** OverlayFS-Whiteouts (`mknod c 0 0`) mit automatischem `.replace`-Fallback (auch beim Flashen ueber Custom Recovery).
-  - **OEM-Zusatzpartitionen:** Sicheres `post-fs-data.sh`-Bind-Mount fuer Partitionen ohne `/system/<part>`-Symlink.
-  - **Status-Speicherung (`debloat.list`):** Erneutes Flashen laedt bestehende Debloats vorausgewaehlt — Apps koennen jederzeit bequem wiederhergestellt oder per **Restore All** komplett zurueckgesetzt werden.
-- **Dual-Mode (AROMA-Next RC4):**
-  - **Custom Recovery (`BOOTMODE=0` — TWRP / OrangeFox / AERA):** 60–120Hz Touch-GUI mit Google Sans & Black & White Theme.
-  - **Magisk / KernelSU / APatch App (`BOOTMODE=1` & `EXIT 77`):** Automatischer nativer C Volume-Key-Selector ueber dieselbe `aroma-config`.
+- **Dynamic System App Discovery Across All Android Partitions:**
+  - Automatically scans `/system`, `/system_ext`, `/product`, `/vendor`, `/odm`, plus common OEM partitions (`/my_product`, `/my_stock`, `/my_heytap`, `/my_bigball`, `/my_preload`, `/my_region`, `/my_carrier`, `/mi_ext`, `/prism`, `/optics`, `/oem`).
+  - Automatically mounts dynamic partitions read-only in Custom Recovery and deduplicates symlinks/bind-mounts (`/system/product` vs. `/product`, `/system_root/system` vs. `/system`).
+- **Multi-Page App Lists Split by Partition:**
+  - Live **Partitions & Filter** screen showing exact app counts per partition.
+  - Each selected partition gets its own paginated AROMA screen(s) (up to 25 apps per page for smooth 60–120Hz touch scrolling and full Volume Key compatibility).
+- **Warnings for Non-Launcher Background & Critical System Apps:**
+  - Classifies every app live via Android `PackageManager` (`BOOTMODE=1`) or direct binary `AndroidManifest.xml` inspection (`BOOTMODE=0` in Custom Recovery):
+    - **`[Launcher]`** — User-visible launcher apps (`android.intent.category.LAUNCHER` / `LEANBACK_LAUNCHER`), safer to remove.
+    - **`[!] Background App`** (Amber) — **Not in launcher!** Explicitly flagged in item title, subtitle, review summary, and confirmation dialog.
+    - **`[!!] Critical System App`** (Red) — Core system UIDs (`android.uid.system`, `phone`, `systemui`, etc.), Home launchers, keyboards (IME), system overlays (RRO), and essential Android services with an explicit bootloop warning.
+  - Scrollable **Debloat Review** screen plus mandatory **safety confirmation dialogs** whenever background or critical apps are selected.
+- **100% Systemless & Fully Reversible:**
+  - **Magisk:** `.replace` directory masks under `$MODPATH/system/...`
+  - **KernelSU / APatch:** OverlayFS whiteouts (`mknod c 0 0`) with automatic `.replace` fallback (including Recovery installs).
+  - **OEM Partitions:** Safe `post-fs-data.sh` bind-mount helper for extra OEM partitions without `/system/<part>` symlinks.
+  - **Persistent State (`debloat.list`):** Re-flash anytime to see previously masked apps pre-checked (`[ACTIVE]`), toggle individual apps back on, or use **Reset All Debloats** to restore everything.
+- **Dual-Mode Engine (AROMA-Next RC4):**
+  - **Custom Recovery (`BOOTMODE=0` — TWRP / OrangeFox / AERA):** 60–120Hz Touch GUI with Google Sans & Black & White theme.
+  - **Magisk / KernelSU / APatch App (`BOOTMODE=1` & `EXIT 77`):** Native C Volume Key Selector driven by the exact same `aroma-config`.
 
-## Verwendung
+## Usage
 
-1. Die fertige ZIP **`dist/AROMA-Dynamic-Systemless-Debloater.zip`** auf das Android-Geraet kopieren.
-2. In **Custom Recovery** (Touch-GUI) oder in der **Magisk / KernelSU / APatch App** (Volume-Key-Modus) flashen.
-3. Filter & Partitionen waehlen, Apps auf den jeweiligen Partitionsseiten an-/abwaehlen, Uebersicht pruefen und anwenden.
-4. Geraet neu starten.
+1. Copy **`dist/AROMA-Dynamic-Systemless-Debloater.zip`** to your Android device.
+2. Flash it in **Custom Recovery** (Touch GUI) or in the **Magisk / KernelSU / APatch app** (Volume Key mode).
+3. Pick your filter and partitions, toggle apps on the per-partition pages, review the summary, and apply.
+4. Reboot your device.
 
-## Neu bauen
+## Build & Test
 
 ```bash
 python build_zip.py
+python tests/test_debloater.py
 ```
 
-Erzeugt `dist/AROMA-Dynamic-Systemless-Debloater.zip` mit Unix-LF-Zeilenenden und `0755`/`0644`-Berechtigungen.
+Outputs `dist/AROMA-Dynamic-Systemless-Debloater.zip` with strict LF line endings and Unix `0755`/`0644` permissions.

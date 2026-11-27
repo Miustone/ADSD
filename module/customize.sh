@@ -46,8 +46,8 @@ ui_print "********************************************"
 ui_print "  AROMA-Next Dynamic Systemless Debloater   "
 ui_print "********************************************"
 
-aroma_progress 0.10 "Initialisiere Systemless-Modus..."
-aroma_mod_init "systemless" "$MODPATH" 1 || abort "! Systemless-Initialisierung fehlgeschlagen"
+aroma_progress 0.10 "Initializing systemless overlay mode..."
+aroma_mod_init "systemless" "$MODPATH" 1 || abort "! Failed to initialize systemless mode"
 
 # Clean any leftover overlay payload from previous runs
 rm -rf "$MODPATH/system" "$MODPATH/empty" "$MODPATH/post-fs-data.sh" \
@@ -74,8 +74,8 @@ OEM_BIND_LIST="$MODPATH/oem_bind_debloat.list"
 } > "$STATE_FILE"
 
 {
-  printf 'AROMA-Next Dynamic Systemless Debloater — Aktive Debloat-Liste\n'
-  printf '==============================================================\n'
+  printf 'AROMA-Next Dynamic Systemless Debloater — Active Debloat List\n'
+  printf '=============================================================\n'
 } > "$LOG_FILE"
 
 # Helper: check if partition is natively magic-mounted under $MODPATH/system/<part>
@@ -94,13 +94,13 @@ oem_bound=0
 warn_applied=0
 
 if [ "$RESTORE_ALL" = "1" ] || [ ! -s "$SEL_DB" ]; then
-  aroma_progress 0.70 "Stelle alle Apps wieder her (leeres Modul)..."
-  ui_print "- Keine Apps ausgewaehlt (oder Restore All aktiv)."
-  ui_print "- Alle System-Apps bleiben nach Neustart aktiv."
-  printf 'Keine Apps maskiert (alle System-Apps aktiv).\n' >> "$LOG_FILE"
+  aroma_progress 0.70 "Restoring all apps (empty module)..."
+  ui_print "- No apps selected (or Restore All active)."
+  ui_print "- All system apps will be active on next reboot."
+  printf 'No apps masked (all system apps active).\n' >> "$LOG_FILE"
 else
-  ui_print "- Maskiere $TOTAL_SEL ausgewaehlte App(s) systemless..."
-  aroma_progress 0.20 "Wende Systemless-Debloat an..."
+  ui_print "- Systemlessly masking $TOTAL_SEL selected app(s)..."
+  aroma_progress 0.20 "Applying systemless debloat..."
 
   while IFS='|' read -r r_part r_sub r_name r_kind r_kb r_risk r_lnch r_reason r_pkg r_pres; do
     [ -n "$r_part" ] && [ -n "$r_sub" ] && [ -n "$r_name" ] || continue
@@ -113,7 +113,7 @@ else
       # Non-standard OEM partition without /system/<part> symlink: safe post-fs-data bind-mount
       printf '/%s|%s\n' "$rel_path" "$r_kind" >> "$OEM_BIND_LIST"
       oem_bound=$((oem_bound + 1))
-      ui_print "  [OEM Bind] Maskiere /$rel_path beim Booten"
+      ui_print "  [OEM Bind] Masking /$rel_path on boot"
     fi
 
     # Persist metadata so re-flashing remembers & allows easy restore
@@ -122,10 +122,10 @@ else
 
     tag="[Launcher]"
     if [ "$r_risk" = "2" ]; then
-      tag="[!! KRITISCH]"
+      tag="[!! CRITICAL]"
       warn_applied=$((warn_applied + 1))
     elif [ "$r_risk" = "1" ]; then
-      tag="[! Hintergrund]"
+      tag="[! Background]"
       warn_applied=$((warn_applied + 1))
     fi
     printf '  %s /%s (%s)\n' "$tag" "$rel_path" "$r_reason" >> "$LOG_FILE"
@@ -171,11 +171,11 @@ fi
 # Update module.prop description dynamically so Magisk/KSU/APatch displays active count
 if [ -f "$MODPATH/module.prop" ]; then
   if [ "$applied" -eq 0 ]; then
-    NEW_DESC="Dynamic Systemless Debloater (0 Apps aktiv - alle System-Apps wiederhergestellt). Erzeugt mit AROMA-Next RC4."
+    NEW_DESC="Dynamic Systemless Debloater (0 apps active - all system apps restored). Built with AROMA-Next RC4."
   elif [ "$warn_applied" -gt 0 ]; then
-    NEW_DESC="Maskiert $applied App(s) systemless (inkl. $warn_applied Hintergrund/System-App(s)). Erneut flashen zum Aendern/Wiederherstellen."
+    NEW_DESC="Systemlessly masks $applied app(s) (incl. $warn_applied background/system app(s)). Re-flash anytime to edit or restore."
   else
-    NEW_DESC="Maskiert $applied Launcher-App(s) 100% systemless. Erneut flashen zum Aendern oder Wiederherstellen."
+    NEW_DESC="Systemlessly masks $applied launcher app(s). Re-flash anytime to edit or restore."
   fi
   if grep -q '^description=' "$MODPATH/module.prop"; then
     sed -i "s|^description=.*|description=${NEW_DESC}|" "$MODPATH/module.prop"
@@ -184,11 +184,11 @@ if [ -f "$MODPATH/module.prop" ]; then
   fi
 fi
 
-aroma_progress 0.92 "Bereinige Hilfsdateien & setze Berechtigungen..."
+aroma_progress 0.92 "Cleaning up helper files & setting permissions..."
 rm -rf "$MODPATH/META-INF" "$MODPATH/files" 2>/dev/null || true
 set_perm_recursive "$MODPATH" 0 0 0755 0644
 [ -f "$MODPATH/post-fs-data.sh" ] && set_perm "$MODPATH/post-fs-data.sh" 0 0 0755
 
-ui_print "- Fertig! $applied App(s) systemless maskiert."
-ui_print "- Protokoll: $MODPATH/debloated_apps.txt"
-aroma_progress 1.00 "Systemless Debloat abgeschlossen!"
+ui_print "- Done! Systemlessly masked $applied app(s)."
+ui_print "- Active list saved to: $MODPATH/debloated_apps.txt"
+aroma_progress 1.00 "Systemless debloat complete!"

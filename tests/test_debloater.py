@@ -196,7 +196,7 @@ def test_build_and_zip() -> None:
             "META-INF/com/google/android/bin/aroma_installer-arm32",
             "META-INF/com/google/android/aroma/ttf/GoogleSans-Regular.ttf",
             "META-INF/com/google/android/aroma/themes/blacknwhite/theme.prop",
-            "META-INF/com/google/android/aroma/langs/de.lang",
+            "META-INF/com/google/android/aroma/langs/en.lang",
         }
         missing = required - names
         assert not missing, f"Missing required ZIP entries: {missing}"
@@ -425,8 +425,8 @@ def test_end_to_end_simulation() -> None:
         assert sum_prop["crit_sel"] == "1"      # SystemUI
 
         sum_txt = (aroma_tmp / "summary.txt").read_text("utf-8")
-        assert "KRITISCHE SYSTEM-APPS" in sum_txt and "SystemUI" in sum_txt
-        assert "HINTERGRUND-APPS" in sum_txt and "CompanionService" in sum_txt
+        assert "CRITICAL SYSTEM APPS" in sum_txt and "SystemUI" in sum_txt
+        assert "BACKGROUND APPS" in sum_txt and "CompanionService" in sum_txt
         assert "OldMaskedBloat" not in sum_txt  # Unchecked -> restored!
 
         # Step 4: Simulate customize.sh execution (Magisk Systemless Mode)
@@ -465,7 +465,7 @@ cp "{w_lib}" "$TMPDIR/META-INF/com/google/android/aroma-mod-lib.sh"
         assert (modpath / "debloat.list").is_file()
         assert "Calculator" in (modpath / "debloat.list").read_text("utf-8")
         assert "OldMaskedBloat" not in (modpath / "debloat.list").read_text("utf-8")
-        assert "Maskiert 4 App(s) systemless" in (modpath / "module.prop").read_text("utf-8")
+        assert "Systemlessly masks 4 app(s)" in (modpath / "module.prop").read_text("utf-8")
         print("  [PASS] customize.sh generated exact .replace masks, OEM post-fs-data.sh, debloat.list & updated module.prop!")
 
 

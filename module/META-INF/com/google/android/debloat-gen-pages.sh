@@ -120,16 +120,16 @@ while IFS='|' read -r part p_tot p_l p_bg p_c p_ex; do
     prop_file="p_${part}_${p_num}.prop"
 
     if [ "$part_pages" -gt 1 ]; then
-      win_title="/${part} (Seite ${p_num}/${part_pages})"
+      win_title="/${part} (Page ${p_num}/${part_pages})"
     else
       win_title="/${part} (${row_cnt} Apps)"
     fi
     win_title="$(trunc_str "$win_title" 58)"
 
     if [ "$FILTER" = "launcher" ]; then
-      win_desc="Partition /${part}: ${cnt_l} Launcher-Apps (Hintergrund-Apps ausgeblendet). Markiere Apps zum systemless Entfernen:"
+      win_desc="Partition /${part}: ${cnt_l} Launcher apps (background apps hidden). Check apps to remove systemlessly:"
     else
-      win_desc="Partition /${part}: ${cnt_l} Launcher | ${cnt_bg} Hintergrund [!] | ${cnt_c} Kritisch [!!]. [!] = NICHT im Launcher (Vorsicht)!"
+      win_desc="Partition /${part}: ${cnt_l} Launcher | ${cnt_bg} Background [!] | ${cnt_c} Critical [!!]. [!] = NOT in launcher (Caution)!"
     fi
     win_desc="$(trunc_str "$win_desc" 240)"
 
@@ -152,13 +152,13 @@ while IFS='|' read -r part p_tot p_l p_bg p_c p_ex; do
           cur_group="$r_risk"
           case "$r_risk" in
             0)
-              printf ',\n  "grp_l", "Launcher-Apps (Im App-Drawer sichtbar)", "", "group"'
+              printf ',\n  "grp_l", "Launcher Apps (Visible in App Drawer)", "", "group"'
               ;;
             1)
-              printf ',\n  "grp_b", "WARNUNG: Hintergrund-Apps (NICHT im Launcher!)", "", "group"'
+              printf ',\n  "grp_b", "WARNING: Background Apps (NOT in Launcher!)", "", "group"'
               ;;
             2)
-              printf ',\n  "grp_c", "KRITISCH: System-Apps (Bootloop-Risiko!)", "", "group"'
+              printf ',\n  "grp_c", "CRITICAL: Core System Apps (Bootloop Risk!)", "", "group"'
               ;;
           esac
         fi
@@ -166,7 +166,7 @@ while IFS='|' read -r part p_tot p_l p_bg p_c p_ex; do
         sz_str="$(format_size "$r_kb")"
         if [ "$r_ex" = "1" ]; then
           chk_type="check.checked"
-          ex_tag=" [AKTIV]"
+          ex_tag=" [ACTIVE]"
         else
           chk_type="check"
           ex_tag=""
@@ -175,7 +175,7 @@ while IFS='|' read -r part p_tot p_l p_bg p_c p_ex; do
         # Build safe title (<= 59 bytes incl. color tags!) and desc (<= 122 bytes)
         case "$r_risk" in
           0)
-            short_name="$(trunc_str "$r_name" 48)"
+            short_name="$(trunc_str "$r_name" 47)"
             item_title="${short_name}${ex_tag}"
             if [ -n "$r_pkg" ] && [ "$r_pkg" != "-" ]; then
               raw_desc="[Launcher] ${r_sub} | ${sz_str} | ${r_pkg}"
@@ -184,18 +184,18 @@ while IFS='|' read -r part p_tot p_l p_bg p_c p_ex; do
             fi
             ;;
           1)
-            short_name="$(trunc_str "$r_name" 32)"
+            short_name="$(trunc_str "$r_name" 31)"
             item_title="<#D97706>[!]</#> ${short_name}${ex_tag}"
             if [ -n "$r_pkg" ] && [ "$r_pkg" != "-" ]; then
-              raw_desc="WARNUNG: Nicht im Launcher! | ${r_sub} (${sz_str}) ${r_pkg}"
+              raw_desc="WARNING: Not in launcher! | ${r_sub} (${sz_str}) ${r_pkg}"
             else
-              raw_desc="WARNUNG: Hintergrund-App (nicht im Launcher!) | ${r_sub} (${sz_str})"
+              raw_desc="WARNING: Background app (not in launcher!) | ${r_sub} (${sz_str})"
             fi
             ;;
           *)
-            short_name="$(trunc_str "$r_name" 31)"
+            short_name="$(trunc_str "$r_name" 30)"
             item_title="<#DC2626>[!!]</#> ${short_name}${ex_tag}"
-            raw_desc="KRITISCH: ${r_reason} (kein Launcher!) | ${r_sub} (${sz_str})"
+            raw_desc="CRITICAL: ${r_reason} (not in launcher!) | ${r_sub} (${sz_str})"
             ;;
         esac
 
