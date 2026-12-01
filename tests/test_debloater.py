@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-End-to-end verification suite for AROMA Dynamic Systemless Debloater (ANI V26.11-RC5).
+End-to-end verification suite for ANI-Debloater (Dynamic Systemless Debloater) (ANI V26.11-RC5).
 Tests:
   1. ZIP packaging (LF line endings, Unix 0755/0644 perms, ANI binaries & AMOLED Modern assets)
   2. Strict Edify syntax & C buffer-size checks on aroma-config and generated .edify files
@@ -25,7 +25,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
 MODULE_DIR = ROOT / "module"
-ZIP_PATH = ROOT / "dist" / "AROMA-Dynamic-Systemless-Debloater.zip"
+ZIP_PATH = ROOT / "dist" / "ANI-Debloater.zip"
 
 
 def find_posix_sh() -> tuple[list[str], str]:

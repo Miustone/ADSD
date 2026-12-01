@@ -1,4 +1,4 @@
-# AROMA-Next Dynamic Systemless Debloater — customize.sh
+# ANI-Debloater — customize.sh
 # Applies dynamically selected app removals 100% systemlessly across:
 #   - Magisk (Magic Mount .replace directories / empty files)
 #   - KernelSU & APatch (OverlayFS 0:0 whiteouts with .replace fallback)
@@ -43,7 +43,7 @@ if [ "$KSU" != "true" ] && [ "$APATCH" != "true" ]; then
 fi
 
 ui_print "********************************************"
-ui_print "  AROMA-Next Dynamic Systemless Debloater   "
+ui_print "  ANI-Debloater   "
 ui_print "********************************************"
 
 aroma_progress 0.10 "Initializing systemless overlay mode..."
@@ -69,12 +69,12 @@ LOG_FILE="$MODPATH/debloated_apps.txt"
 OEM_BIND_LIST="$MODPATH/oem_bind_debloat.list"
 
 {
-  printf '# AROMA-Next Dynamic Systemless Debloater — State File\n'
+  printf '# ANI-Debloater — State File\n'
   printf '# Format: part|subdir|name|kind|size_kb|risk|is_launcher|warn_reason|pkg\n'
 } > "$STATE_FILE"
 
 {
-  printf 'AROMA-Next Dynamic Systemless Debloater — Active Debloat List\n'
+  printf 'ANI-Debloater — Active Debloat List\n'
   printf '=============================================================\n'
 } > "$LOG_FILE"
 
@@ -149,7 +149,7 @@ if [ "$oem_bound" -gt 0 ] && [ -s "$OEM_BIND_LIST" ]; then
   : > "$MODPATH/empty_file"
   cat > "$MODPATH/post-fs-data.sh" <<'EOF'
 #!/system/bin/sh
-# AROMA-Next Dynamic Systemless Debloater — OEM Partition Bind-Mount Helper
+# ANI-Debloater — OEM Partition Bind-Mount Helper
 MODDIR="${0%/*}"
 LIST="$MODDIR/oem_bind_debloat.list"
 [ -f "$LIST" ] || exit 0

@@ -1,5 +1,5 @@
 #!/sbin/sh
-# AROMA-Next Dynamic Systemless Debloater — Multi-Page Partition UI Generator
+# ANI-Debloater — Multi-Page Partition UI Generator
 # Reads $AROMA_TMP/apps.db + $AROMA_TMP/part_select.prop and emits paginated
 # AROMA Edify form() scripts split cleanly by partition & risk category.
 #

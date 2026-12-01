@@ -1,5 +1,5 @@
 #!/sbin/sh
-# AROMA-Next Dynamic Systemless Debloater — Selection Collector & Risk Summary
+# ANI-Debloater — Selection Collector & Risk Summary
 # Aggregates all user selections from $AROMA_TMP/p_*.prop against apps.db,
 # preserves previously masked apps on unvisited partitions (unless Restore All),
 # and writes:

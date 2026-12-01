@@ -1,5 +1,5 @@
 #!/sbin/sh
-# AROMA-Next Dynamic Systemless Debloater — Runtime System App Scanner
+# ANI-Debloater — Runtime System App Scanner
 # POSIX sh / BusyBox ash / Android mksh compatible (zero bashisms)
 #
 # Scans all Android system partitions (both in Recovery BOOTMODE=0 and

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Local packager for AROMA-Dynamic-Systemless-Debloater.zip.
+Local packager for ANI-Debloater.zip.
 Fetches AROMA-Next-Installer (ANI) binaries, UI assets & Magisk dispatcher from
 Miustone/AROMA-Next-Installer releases (cached in .aroma-cache/ or supplied via
 --aroma-zip for offline builds), overlays ./module on top, and enforces strict
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 MODULE_DIR = ROOT / "module"
 CACHE_DIR = ROOT / ".aroma-cache"
-OUT_ZIP = ROOT / "dist" / "AROMA-Dynamic-Systemless-Debloater.zip"
+OUT_ZIP = ROOT / "dist" / "ANI-Debloater.zip"
 
 UPSTREAM_REPO = "Miustone/AROMA-Next-Installer"
 ASSET_NAME = "AROMA-Next-Magisk-Template.zip"
@@ -67,7 +67,7 @@ def maybe_lf(rel: str, data: bytes) -> bytes:
 
 
 def gh_request(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "ADSD-packager/1.1"})
+    req = urllib.request.Request(url, headers={"User-Agent": "ANI-Debloater-packager/1.1"})
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if token:
         req.add_header("Authorization", f"Bearer {token}")
@@ -152,7 +152,7 @@ def build(version: str = "latest", local_zip: str = "", archs: set[str] | None =
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Build AROMA-Dynamic-Systemless-Debloater.zip")
+    ap = argparse.ArgumentParser(description="Build ANI-Debloater.zip")
     ap.add_argument("--aroma-version", default="latest", help="ANI release tag (default: latest)")
     ap.add_argument("--aroma-zip", default="", help="Optional local AROMA-Next-Magisk-Template.zip for offline builds")
     ap.add_argument("--architectures", default="arm64,arm32", help="Comma-separated ANI archs (default: arm64,arm32)")

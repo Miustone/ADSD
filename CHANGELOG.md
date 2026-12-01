@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes in **AROMA Dynamic Systemless Debloater** are documented below.
+All notable changes in **ANI-Debloater (Dynamic Systemless Debloater)** are documented below.
 
 ---
 

@@ -1,12 +1,12 @@
 <div align="center">
 
-# ADSD — AROMA Dynamic Systemless Debloater
+# ANI-Debloater — Dynamic Systemless Debloater
 
 **Dynamic, 100% Systemless Android Debloater — Powered by [AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miustone/AROMA-Next-Installer) (`arm64-v8a` & `armeabi-v7a`) for Custom Recoveries and Magisk / KernelSU / APatch**
 
-[![Build & Release](https://github.com/Miustone/ADSD/actions/workflows/release.yml/badge.svg)](https://github.com/Miustone/ADSD/actions/workflows/release.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/Miustone/ADSD?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/ADSD/releases)
-[![GitHub Downloads](https://img.shields.io/github/downloads/Miustone/ADSD/total?label=Downloads&color=00AA55)](https://github.com/Miustone/ADSD/releases)
+[![Build & Release](https://github.com/Miustone/ANI-Debloater/actions/workflows/release.yml/badge.svg)](https://github.com/Miustone/ANI-Debloater/actions/workflows/release.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/Miustone/ANI-Debloater?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/ANI-Debloater/releases)
+[![GitHub Downloads](https://img.shields.io/github/downloads/Miustone/ANI-Debloater/total?label=Downloads&color=00AA55)](https://github.com/Miustone/ANI-Debloater/releases)
 [![Engine](https://img.shields.io/badge/Engine-ANI%20V26.11--RC5-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
 [![Architectures](https://img.shields.io/badge/Arch-arm64--v8a%20%7C%20armeabi--v7a-222222)](#downloads--usage)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
@@ -17,7 +17,7 @@
 
 ---
 
-**AROMA Dynamic Systemless Debloater (`ADSD`)** scans your live Android device at flash time, detects **every system app across all Android & OEM partitions**, separates user-visible **Launcher apps** from **non-launcher background & core system apps** with explicit color-coded warnings, and generates a clean, **100% systemless** overlay module for **Magisk**, **KernelSU**, and **APatch** — without hardcoded app lists and without ever writing to read-only `EROFS` / `dm-verity` partitions.
+**ANI-Debloater** scans your live Android device at flash time, detects **every system app across all Android & OEM partitions**, separates user-visible **Launcher apps** from **non-launcher background & core system apps** with explicit color-coded warnings, and generates a clean, **100% systemless** overlay module for **Magisk**, **KernelSU**, and **APatch** — without hardcoded app lists and without ever writing to read-only `EROFS` / `dm-verity` partitions.
 
 Powered by **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miustone/AROMA-Next-Installer)**, a single flashable ZIP delivers both a modern **AMOLED Modern Material 3 You 60–120Hz Touch GUI** in Custom Recovery (**TWRP**, **OrangeFox**, **AERA Recovery**, **PitchBlack**) and an upgraded **native C Volume Key Selector** (with Back navigation & `--preset` support) inside the **Magisk**, **KernelSU**, and **APatch** apps — plus the integrated **AROMA-Next-Filemanager (`ANF`)** with 1-tap **Bootloop-Saver**.
 
@@ -113,15 +113,15 @@ Every detected APK on every partition is automatically grouped and labeled into 
 | **Background Apps** | **`[!]`** *(Amber)* | **Not in the launcher** — background services, agents, providers, and companion apps without a launcher icon. | **Caution:** Often relied upon by Android or other apps. Triggers an amber confirmation dialog before applying. |
 | **Critical System Apps** | **`[!!]`** *(Red)* | Core system UIDs (`android.uid.system`, `phone`, `systemui`, `bluetooth`, `nfc`, `networkstack`, `shell`, `se`), Home launchers, keyboards (IME), RRO overlays, WebView, GMS core, and essential system services. | **Bootloop / Crash Risk:** Triggers a red critical confirmation dialog before applying. |
 
-> **Zero Permanent Risk:** Even if you remove a background or critical app and experience crashes or a bootloop, no partition is ever modified. Simply disable or remove **`AROMA Dynamic Systemless Debloater`** in Magisk / KernelSU / APatch — or open **3-Dot Menu → `Filemanager` (`ANF`) → `Modules`** (or **`Tools` → `Bootloop-Saver: Disable ALL Modules`**) directly inside Recovery!
+> **Zero Permanent Risk:** Even if you remove a background or critical app and experience crashes or a bootloop, no partition is ever modified. Simply disable or remove **`ANI-Debloater (Dynamic Systemless Debloater)`** in Magisk / KernelSU / APatch — or open **3-Dot Menu → `Filemanager` (`ANF`) → `Modules`** (or **`Tools` → `Bootloop-Saver: Disable ALL Modules`**) directly inside Recovery!
 
 ---
 
 ## Downloads & Usage
 
-**GitHub Releases:** [Releases](https://github.com/Miustone/ADSD/releases)
+**GitHub Releases:** [Releases](https://github.com/Miustone/ANI-Debloater/releases)
 
-1. Download **`AROMA-Dynamic-Systemless-Debloater.zip`** and copy it to your device.
+1. Download **`ANI-Debloater.zip`** and copy it to your device.
 2. Flash it in **Custom Recovery** (TWRP / OrangeFox / AERA → full **60–120Hz Touch GUI**) or inside the **Magisk / KernelSU / APatch** app (automatic **Volume Key Selector**).
 3. Wait a few seconds while AROMA scans your device's partitions and classifies all installed apps.
 4. Pick your **App Filter** (*All Apps with warnings*, *Launcher Apps Only*, or *Reset All Debloats*) and check which **Partitions** to browse.
@@ -176,7 +176,7 @@ Every detected APK on every partition is automatically grouped and labeled into 
 Notice that `module/` in this repository contains **only 6 pure source files** (`module.prop`, `customize.sh`, `aroma-config`, and the 3 `debloat-*.sh` scripts) — **zero ~6 MB `ANI` binaries, zero fonts, and zero theme PNGs are committed to Git!**
 
 ```text
-  ADSD/module/ (6 pure source files!)           Miustone/AROMA-Next-Installer (Release)
+  ANI-Debloater/module/ (6 pure source files!)           Miustone/AROMA-Next-Installer (Release)
   ├─ module.prop & customize.sh                 ├─ arm64-v8a & armeabi-v7a ANI+ANF binaries
   ├─ META-INF/.../aroma-config                  ├─ AMOLED Modern + 7 Classic Themes
   └─ META-INF/.../debloat-{scan,gen,summary}.sh ├─ 17 Material 3 Icons + 7 SIL OFL Fonts
@@ -187,14 +187,14 @@ Notice that `module/` in this repository contains **only 6 pure source files** (
                    + 4-Stage Automated Test Suite (tests/test_debloater.py)
                                     │
                                     ▼
-         dist/AROMA-Dynamic-Systemless-Debloater.zip  (292 entries, ready to flash!)
+         dist/ANI-Debloater.zip  (292 entries, ready to flash!)
 ```
 
-- **277 Vendored Files Eliminated:** Every push & release runs **[`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action)** in [`.github/workflows/release.yml`](.github/workflows/release.yml), dynamically merging the latest `ANI` + `ANF` release with our 6 ADSD files, normalizing LF line endings & Unix `0755/0644` permissions, and verifying the resulting ZIP end-to-end.
-- **Automatic Engine Upgrades:** Whenever `AROMA-Next-Installer` ships new DRM/KMS display fixes, Material 3 UI improvements, or `ANF` tools, ADSD picks them up automatically on the next build — zero manual binary copying!
+- **277 Vendored Files Eliminated:** Every push & release runs **[`Miustone/aroma-next-action@v1`](https://github.com/Miustone/aroma-next-action)** in [`.github/workflows/release.yml`](.github/workflows/release.yml), dynamically merging the latest `ANI` + `ANF` release with our 6 ANI-Debloater files, normalizing LF line endings & Unix `0755/0644` permissions, and verifying the resulting ZIP end-to-end.
+- **Automatic Engine Upgrades:** Whenever `AROMA-Next-Installer` ships new DRM/KMS display fixes, Material 3 UI improvements, or `ANF` tools, ANI-Debloater picks them up automatically on the next build — zero manual binary copying!
 
 ```bash
-# Build dist/AROMA-Dynamic-Systemless-Debloater.zip locally
+# Build dist/ANI-Debloater.zip locally
 # (auto-fetches & caches ANI Magisk Template into .aroma-cache/, or pass --aroma-zip <path> offline)
 python build_zip.py
 
@@ -209,5 +209,5 @@ python tests/test_debloater.py
 
 Licensed under the **Apache License 2.0** (see [LICENSE](LICENSE)). See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
-- **2026** Miustone — **AROMA Dynamic Systemless Debloater** & **[AROMA-Next-Installer](https://github.com/Miustone/AROMA-Next-Installer)** (XDA & GitHub: [Miustone](https://github.com/Miustone))
+- **2026** Miustone — **ANI-Debloater (Dynamic Systemless Debloater)** & **[AROMA-Next-Installer](https://github.com/Miustone/AROMA-Next-Installer)** (XDA & GitHub: [Miustone](https://github.com/Miustone))
 - **2013** Ahmad Amarullah (`amarullz`) — Original AROMA Installer ([amarullz/AROMA-Installer](https://github.com/amarullz/AROMA-Installer))

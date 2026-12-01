@@ -1,4 +1,4 @@
-[CENTER][SIZE=6][B][COLOR=#0099CC]ADSD[/COLOR] — AROMA Dynamic Systemless Debloater[/B][/SIZE]
+[CENTER][SIZE=6][B][COLOR=#0099CC]ANI-Debloater[/COLOR] — Dynamic Systemless Debloater[/B][/SIZE]
 [SIZE=3]Dynamic, 100% Systemless Android Debloater — Powered by [B][COLOR=#0099CC]AROMA-Next-Installer (ANI) V26.11-RC5[/COLOR][/B] for Custom Recoveries & [B][COLOR=#00AA55]Magisk / KernelSU / APatch[/COLOR][/B][/SIZE]
 [COLOR=#7F8C8D][I]AMOLED Modern Material 3 UI • Live Partition App Discovery • Multi-Page Partition Lists • Background & Critical Warnings • ANF Bootloop-Saver • 100% Reversible[/I][/COLOR][/CENTER]
 
@@ -8,11 +8,11 @@
 
 [SPOILER="Click to view Screenshots (8 Thumbnails — Full QHD+ on Click)"]
 [CENTER]
-[URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/01-welcome-scan.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/01-welcome-scan.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/02-partitions-filter.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/02-partitions-filter.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/03-system-apps.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/03-system-apps.png?v=rc5[/IMG][/URL]
+[URL=https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/01-welcome-scan.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/thumbs/01-welcome-scan.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/02-partitions-filter.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/thumbs/02-partitions-filter.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/03-system-apps.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/thumbs/03-system-apps.png?v=rc5[/IMG][/URL]
 
-[URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/04-system-ext-apps.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/04-system-ext-apps.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/05-product-apps-p1.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/05-product-apps-p1.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/06-product-apps-p2.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/06-product-apps-p2.png?v=rc5[/IMG][/URL]
+[URL=https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/04-system-ext-apps.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/thumbs/04-system-ext-apps.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/05-product-apps-p1.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/thumbs/05-product-apps-p1.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/06-product-apps-p2.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/thumbs/06-product-apps-p2.png?v=rc5[/IMG][/URL]
 
-[URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/07-debloat-review.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/07-debloat-review.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/08-ready-to-install.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ADSD/main/screenshots/thumbs/08-ready-to-install.png?v=rc5[/IMG][/URL]
+[URL=https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/07-debloat-review.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/thumbs/07-debloat-review.png?v=rc5[/IMG][/URL] [URL=https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/08-ready-to-install.png?v=rc5][IMG]https://raw.githubusercontent.com/Miustone/ANI-Debloater/main/screenshots/thumbs/08-ready-to-install.png?v=rc5[/IMG][/URL]
 
 [COLOR=#7F8C8D][SIZE=2]1. Welcome & Live Scan • 2. Partitions & Filter • 3. /system (Launcher & [!]) • 4. /system ([!] & [!!] Risk) • 5. /product (Launcher Apps) • 6. /product ([!] Warnings) • 7. Debloat Review • 8. Ready to Install[/SIZE][/COLOR]
 [/CENTER]
@@ -20,8 +20,8 @@
 
 [CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
 
-[SIZE=5][B][COLOR=#0099CC]What is AROMA Dynamic Systemless Debloater?[/COLOR][/B][/SIZE]
-[B]AROMA Dynamic Systemless Debloater (ADSD)[/B] is a universal, zero-hardcoded-list debloater for Android 10–17+ ([ICODE]arm64-v8a[/ICODE] & [ICODE]armeabi-v7a[/ICODE]). Instead of relying on outdated static package lists, it scans your device's real partitions live at flash time, detects every installed system APK, clearly warns you about [B]background & core system apps that are not in the launcher[/B], and creates a clean [B][COLOR=#00AA55]100% systemless[/COLOR][/B] overlay module for [B]Magisk[/B], [B]KernelSU[/B], and [B]APatch[/B].
+[SIZE=5][B][COLOR=#0099CC]What is ANI-Debloater?[/COLOR][/B][/SIZE]
+[B]ANI-Debloater[/B] is a universal, zero-hardcoded-list debloater for Android 10–17+ ([ICODE]arm64-v8a[/ICODE] & [ICODE]armeabi-v7a[/ICODE]). Instead of relying on outdated static package lists, it scans your device's real partitions live at flash time, detects every installed system APK, clearly warns you about [B]background & core system apps that are not in the launcher[/B], and creates a clean [B][COLOR=#00AA55]100% systemless[/COLOR][/B] overlay module for [B]Magisk[/B], [B]KernelSU[/B], and [B]APatch[/B].
 
 Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Next-Installer (ANI) V26.11-RC5[/URL][/B], the exact same flashable ZIP gives you a modern [B]AMOLED Modern Material 3 You 60–120Hz Touch GUI[/B] in Custom Recovery ([B]TWRP[/B], [B]OrangeFox[/B], [B]AERA Recovery[/B], [B]PitchBlack[/B]) AND an automatic [B]native C Volume Key Selector[/B] (with Back navigation & [ICODE]--preset[/ICODE] support) when flashed inside the [B]Magisk[/B], [B]KernelSU[/B], or [B]APatch[/B] app!
 
@@ -48,10 +48,10 @@ Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Nex
 [CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
 
 [SIZE=5][B][COLOR=#0099CC]Downloads & Installation[/COLOR][/B][/SIZE]
-[B]GitHub Releases:[/B] [URL=https://github.com/Miustone/ADSD/releases]https://github.com/Miustone/ADSD/releases[/URL]
+[B]GitHub Releases:[/B] [URL=https://github.com/Miustone/ANI-Debloater/releases]https://github.com/Miustone/ANI-Debloater/releases[/URL]
 
 [LIST=1]
-[*]Download [B][COLOR=#00AA55]AROMA-Dynamic-Systemless-Debloater.zip[/COLOR][/B] and copy it to your phone.
+[*]Download [B][COLOR=#00AA55]ANI-Debloater.zip[/COLOR][/B] and copy it to your phone.
 [*]Flash it in [B]Custom Recovery[/B] (TWRP / OrangeFox / AERA → Touch GUI) or in the [B]Magisk / KernelSU / APatch[/B] app (Volume Key Selector).
 [*]Wait a few seconds for the live partition scan to finish.
 [*]Choose your [B]App Filter[/B] ([I]All Apps with warnings[/I], [I]Launcher Apps Only[/I], or [I]Reset All Debloats[/I]) and pick which [B]Partitions[/B] you want to browse.
@@ -71,7 +71,7 @@ Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Nex
 [SPOILER="Click to expand How It Works, Restoration Guide & Under-the-Hood Architecture"]
 [SIZE=4][B][COLOR=#0099CC]1. How to Restore Removed Apps (3 Easy Ways)[/COLOR][/B][/SIZE]
 [LIST]
-[*][B]Individual Restore:[/B] Flash [ICODE]AROMA-Dynamic-Systemless-Debloater.zip[/ICODE] again — all currently masked apps appear pre-checked with [ICODE][ACTIVE][/ICODE]. Simply uncheck any app you want back and apply!
+[*][B]Individual Restore:[/B] Flash [ICODE]ANI-Debloater.zip[/ICODE] again — all currently masked apps appear pre-checked with [ICODE][ACTIVE][/ICODE]. Simply uncheck any app you want back and apply!
 [*][B]Full Restore:[/B] Pick [B]Reset All Debloats[/B] on the Partitions & Filter screen, or simply uninstall/disable the module in Magisk / KernelSU / APatch.
 [*][B]Emergency Bootloop Recovery:[/B] Boot into Recovery, launch AROMA-Next (or OrangeFox/TWRP), open [B]3-Dot Menu → Filemanager (ANF) → Modules[/B] to disable [ICODE]aroma_dynamic_debloater[/ICODE], OR open [B]Tools → Bootloop-Saver: Disable ALL Modules[/B] in 1 tap!
 [/LIST]
@@ -95,7 +95,7 @@ python tests/test_debloater.py[/CODE]
 
 [SIZE=4][B][COLOR=#0099CC]Links & Credits[/COLOR][/B][/SIZE]
 [LIST]
-[*][B]Source, Releases & Changelog (GitHub):[/B] [URL=https://github.com/Miustone/ADSD]https://github.com/Miustone/ADSD[/URL]
+[*][B]Source, Releases & Changelog (GitHub):[/B] [URL=https://github.com/Miustone/ANI-Debloater]https://github.com/Miustone/ANI-Debloater[/URL]
 [*][B]Powered by AROMA-Next-Installer (ANI V26.11-RC5):[/B] [URL=https://github.com/Miustone/AROMA-Next-Installer]GitHub[/URL] • [URL=https://xdaforums.com/t/aroma-next-installer.4809387/]XDA Thread[/URL]
 [*][B]Support:[/B] [URL=https://xdaforums.com/m/miustone.4756773/][COLOR=#00AA55]Miustone[/COLOR][/URL] (XDA & [URL=https://github.com/Miustone]GitHub[/URL])
 [*][B]Original AROMA Installer:[/B] [URL=https://github.com/amarullz/AROMA-Installer]Ahmad Amarullah (amarullz)[/URL] — [COLOR=#7F8C8D]2013 amarullz | 2026 Miustone — Apache License 2.0[/COLOR]

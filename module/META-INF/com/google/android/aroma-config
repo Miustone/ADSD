@@ -1,10 +1,10 @@
 ###
-# AROMA-Next Dynamic Systemless Debloater (ANI V26.11-RC5 Engine)
+# ANI-Debloater (ANI V26.11-RC5 Engine)
 # Works in Custom Recovery (60-120Hz Touch GUI, BOOTMODE=0)
 # AND in Magisk / KernelSU / APatch App (Native Volume Key Selector, BOOTMODE=1)
 ###
 
-ini_set("rom_name",    "AROMA Dynamic Debloater");
+ini_set("rom_name",    "ANI-Debloater");
 ini_set("rom_version", "1.1 (ANI RC5)");
 ini_set("rom_author",  "Miustone");
 ini_set("rom_device",  "Universal arm64/arm32");
@@ -176,7 +176,7 @@ checkviewbox(
   "<#selectbg_g><b>Systemless Debloat Complete!</b></#>\n\n" +
   "Your changes will take effect after the next reboot.\n\n" +
   "• Flash this ZIP again anytime to restore apps or update your debloat list.\n" +
-  "• If you ever run into issues, simply disable or remove <b>AROMA Dynamic Systemless Debloater</b> in Magisk/KernelSU/APatch (or via AROMA Filemanager in Recovery).",
+  "• If you ever run into issues, simply disable or remove <b>ANI-Debloater (Dynamic Systemless Debloater)</b> in Magisk/KernelSU/APatch (or via AROMA Filemanager in Recovery).",
   "@welcome",
   "Reboot device now",
   "0",

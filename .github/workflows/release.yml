@@ -1,4 +1,4 @@
-name: Build, Test & Release ADSD
+name: Build, Test & Release ANI-Debloater
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Package ADSD with AROMA-Next-Installer Action
+      - name: Package ANI-Debloater with AROMA-Next-Installer Action
         id: ani
         uses: Miustone/aroma-next-action@v1
         with:
@@ -31,22 +31,22 @@ jobs:
           template: magisk
           aroma_version: latest
           architectures: arm64,arm32
-          output_zip: dist/AROMA-Dynamic-Systemless-Debloater.zip
+          output_zip: dist/ANI-Debloater.zip
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run full verification suite & SHA-256 checksums
         run: |
           echo "Packaged with ANI release: ${{ steps.ani.outputs.aroma_release }} (${{ steps.ani.outputs.zip_size }} bytes)"
           python tests/test_debloater.py --skip-build
-          (cd dist && sha256sum AROMA-Dynamic-Systemless-Debloater.zip > SHA256SUMS.txt)
+          (cd dist && sha256sum ANI-Debloater.zip > SHA256SUMS.txt)
           cat dist/SHA256SUMS.txt
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: adsd-flashable-zip
+          name: ani-debloater-zip
           path: |
-            dist/AROMA-Dynamic-Systemless-Debloater.zip
+            dist/ANI-Debloater.zip
             dist/SHA256SUMS.txt
 
       - name: Create GitHub Release (Tag or Rolling Latest)
@@ -54,10 +54,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
-          name: ${{ startsWith(github.ref, 'refs/tags/') && format('ADSD {0}', github.ref_name) || 'ADSD (Latest Build)' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('ANI-Debloater {0}', github.ref_name) || 'ANI-Debloater (Latest Build)' }}
           prerelease: ${{ !startsWith(github.ref, 'refs/tags/') || contains(github.ref_name, '-PRE') || contains(github.ref_name, '-TEST') }}
           generate_release_notes: true
           make_latest: ${{ startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-PRE') && !contains(github.ref_name, '-TEST') && 'true' || 'false' }}
           files: |
-            dist/AROMA-Dynamic-Systemless-Debloater.zip
+            dist/ANI-Debloater.zip
             dist/SHA256SUMS.txt
