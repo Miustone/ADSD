@@ -2,12 +2,12 @@
 
 # ANI-Debloater — Dynamic Systemless Debloater
 
-**Dynamic, 100% Systemless Android Debloater — Powered by [AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miustone/AROMA-Next-Installer) (`arm64-v8a` & `armeabi-v7a`) for Custom Recoveries and Magisk / KernelSU / APatch**
+**Dynamic, 100% Systemless Android Debloater — Powered by [AROMA-Next-Installer (`ANI`) V26.12-RC4](https://github.com/Miustone/AROMA-Next-Installer) (`arm64-v8a` & `armeabi-v7a`) — Full Material 3 Touch GUI + Stereo Audio in BOTH Custom Recovery & Magisk / KernelSU / APatch!**
 
 [![Build & Release](https://github.com/Miustone/ANI-Debloater/actions/workflows/release.yml/badge.svg)](https://github.com/Miustone/ANI-Debloater/actions/workflows/release.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/Miustone/ANI-Debloater?include_prereleases&label=Release&color=0099CC)](https://github.com/Miustone/ANI-Debloater/releases)
 [![GitHub Downloads](https://img.shields.io/github/downloads/Miustone/ANI-Debloater/total?label=Downloads&color=00AA55)](https://github.com/Miustone/ANI-Debloater/releases)
-[![Engine](https://img.shields.io/badge/Engine-ANI%20V26.11--RC5-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
+[![Engine](https://img.shields.io/badge/Engine-ANI%20V26.12--RC4-0099CC)](https://github.com/Miustone/AROMA-Next-Installer)
 [![Architectures](https://img.shields.io/badge/Arch-arm64--v8a%20%7C%20armeabi--v7a-222222)](#downloads--usage)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
 
@@ -17,9 +17,13 @@
 
 ---
 
+> [!IMPORTANT]
+> **🚀 FULL TOUCH GUI EVERYWHERE — Bye-bye Volume-Key menus! (`ANI V26.12-RC4`)**
+> Flash **ANY** ANI ZIP (Modules, AnyKernel3 Kernels, `ANI-Debloater.zip`, Demo, ANF Filemanager, DFE+RO2RW) directly inside **Magisk, KernelSU & APatch Manager** or **Custom Recovery** — opens the **exact same 60–120Hz Material 3 Touch GUI + Stereo Speaker Audio**, with **1-Tap Recovery Handover** (`openrecoveryscript` + preset replay) for live partition writes! *(Automatic Volume-Key fallback on Android <10 / headless)*
+
 **ANI-Debloater** scans your live Android device at flash time, detects **every system app across all Android & OEM partitions**, separates user-visible **Launcher apps** from **non-launcher background & core system apps** with explicit color-coded warnings, and generates a clean, **100% systemless** overlay module for **Magisk**, **KernelSU**, and **APatch** — without hardcoded app lists and without ever writing to read-only `EROFS` / `dm-verity` partitions.
 
-Powered by **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miustone/AROMA-Next-Installer)**, a single flashable ZIP delivers both a modern **AMOLED Modern Material 3 You 60–120Hz Touch GUI** in Custom Recovery (**TWRP**, **OrangeFox**, **AERA Recovery**, **PitchBlack**) and an upgraded **native C Volume Key Selector** (with Back navigation & `--preset` support) inside the **Magisk**, **KernelSU**, and **APatch** apps — plus the integrated **AROMA-Next-Filemanager (`ANF`)** with 1-tap **Bootloop-Saver**.
+Powered by **[AROMA-Next-Installer (`ANI`) V26.12-RC4](https://github.com/Miustone/AROMA-Next-Installer)**, a single flashable ZIP delivers the **full 60–120Hz AMOLED Modern Material 3 You Touch GUI + Stereo Speaker Audio** in **BOTH** Custom Recovery (**TWRP**, **OrangeFox**, **AERA Recovery**, **PitchBlack**) **AND directly inside the Magisk, KernelSU, and APatch Manager apps (`BOOTMODE=1`, Android 10–17+!)** — bye-bye mandatory Volume-Key menus (with automatic Volume Key fallback on Android <10 / headless), plus the integrated **AROMA-Next-Filemanager (`ANF`)** with 1-tap **Bootloop-Saver**.
 
 ---
 
@@ -99,7 +103,7 @@ Powered by **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miusto
   - **KernelSU & APatch:** OverlayFS `0:0` whiteouts (`mknod c 0 0`) with automatic `.replace` fallback — even when flashed from Custom Recovery.
   - **Non-Standard OEM Partitions:** Automatically generates a lightweight `post-fs-data.sh` bind-mount helper for partitions without a `/system/<part>` symlink.
 - **Persistent State (`debloat.list`) & 1-Tap Restore:** Re-flashing the ZIP automatically loads your active debloat list with `[ACTIVE]` badges pre-checked so you can restore individual apps, add more apps, or pick **Reset All Debloats** to restore everything cleanly.
-- **Powered by `ANI` V26.11-RC5 & `ANF`:** Ships with the new **AMOLED Modern** Material 3 You default theme (**Monochrome White** default + **8 Live Accent Colors**), **17 redesigned Material 3 icons**, **1-tap stay-open Appearance Bottom Sheet** (8 themes, 8 accents, 7 SIL OFL fonts, 5 VSYNC transitions), punch-hole-safe **Top Status Bar** (clock + active A/B slot + battery), ~250 KB **lossless PNG screenshots** (`Vol-Down + Power`), fixed Linux MT Type-B touch scrolling, integrated **AROMA-Next-Filemanager (`ANF`)** with 1-tap **Bootloop-Saver (Disable ALL Modules)** & Quick Reboot, and upgraded `BOOTMODE=1` Volume Key Selector (with `<- Go Back` & `--preset`).
+- **Powered by `ANI` V26.12-RC4 & `ANF`:** Ships with **Native Android `BOOTMODE=1` Touch GUI + Stereo Speaker Audio (`AudioTrack`)**, **AMOLED Modern** Material 3 You default theme (**8 Live Accent Colors**, **7 SIL OFL Fonts**, **5 Live UI Sound Packs**, **Full-Screen Landscape Rotation**), punch-hole-safe **Top Status Bar** (local clock + active A/B slot + battery), ~250 KB **lossless PNG screenshots** (`Vol-Down + Power`), integrated **AROMA-Next-Filemanager (`ANF`)** with 1-tap **Bootloop-Saver (Disable ALL Modules)** & Quick Reboot, and automatic Volume Key fallback on Android <10 / headless.
 
 ---
 
@@ -122,7 +126,7 @@ Every detected APK on every partition is automatically grouped and labeled into 
 **GitHub Releases:** [Releases](https://github.com/Miustone/ANI-Debloater/releases)
 
 1. Download **`ANI-Debloater.zip`** and copy it to your device.
-2. Flash it in **Custom Recovery** (TWRP / OrangeFox / AERA → full **60–120Hz Touch GUI**) or inside the **Magisk / KernelSU / APatch** app (automatic **Volume Key Selector**).
+2. Flash it directly inside **Magisk / KernelSU / APatch Manager** OR in **Custom Recovery** (TWRP / OrangeFox / AERA) — the **exact same 60–120Hz Material 3 Touch GUI + Stereo Speaker Audio** opens in both! *(Automatic Volume-Key fallback on Android <10 / headless.)*
 3. Wait a few seconds while AROMA scans your device's partitions and classifies all installed apps.
 4. Pick your **App Filter** (*All Apps with warnings*, *Launcher Apps Only*, or *Reset All Debloats*) and check which **Partitions** to browse.
 5. Select the apps you want to mask on each partition's pages, inspect the **Debloat Review**, confirm any warnings, and tap **Apply Now**.
@@ -143,7 +147,7 @@ Every detected APK on every partition is automatically grouped and labeled into 
 | Environment | UI Mode | App Classification Source | Default Filter |
 | :--- | :--- | :--- | :--- |
 | **Custom Recovery (`BOOTMODE=0`)** | 60–120Hz Touch GUI (`aroma_installer-arm64/32`) | Direct binary `AndroidManifest.xml` (UTF-16LE / UTF-8) scan + critical system watchlist | All Apps (Launcher + Background with warnings) |
-| **Magisk / KernelSU / APatch App (`BOOTMODE=1`)** | Native C Volume Key Selector (`--volkey --config-only`) | Live Android `PackageManager` (`cmd package` / `pm`) + AXML fallback for Play-updated apps | Launcher Apps Only *(switchable to All Apps)* |
+| **Magisk / KernelSU / APatch App (`BOOTMODE=1`, Android 10–17+)** | **Full 60–120Hz Touch GUI + Stereo Audio (`--android-gui --config-only`)** *(automatic `--volkey` fallback on Android <10 / headless)* | Live Android `PackageManager` (`cmd package` / `pm`) + AXML fallback for Play-updated apps | All Apps / Launcher Apps |
 | **Locked Recovery Display (`EXIT 77`)** | Automatic fallback to `--volkey` | Direct binary `AndroidManifest.xml` scan | Same single `aroma-config` |
 
 ---

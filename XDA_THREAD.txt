@@ -1,6 +1,11 @@
 [CENTER][SIZE=6][B][COLOR=#0099CC]ANI-Debloater[/COLOR] — Dynamic Systemless Debloater[/B][/SIZE]
-[SIZE=3]Dynamic, 100% Systemless Android Debloater — Powered by [B][COLOR=#0099CC]AROMA-Next-Installer (ANI) V26.11-RC5[/COLOR][/B] for Custom Recoveries & [B][COLOR=#00AA55]Magisk / KernelSU / APatch[/COLOR][/B][/SIZE]
+[SIZE=3]Dynamic, 100% Systemless Android Debloater — Powered by [B][COLOR=#0099CC]AROMA-Next-Installer (ANI) V26.12-RC4[/COLOR][/B] — [B][COLOR=#00AA55]Full Touch GUI in BOTH Recovery & Magisk / KernelSU / APatch![/COLOR][/B][/SIZE]
 [COLOR=#7F8C8D][I]AMOLED Modern Material 3 UI • Live Partition App Discovery • Multi-Page Partition Lists • Background & Critical Warnings • ANF Bootloop-Saver • 100% Reversible[/I][/COLOR][/CENTER]
+
+[CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
+
+[CENTER][SIZE=4][B][COLOR=#E67E22]🚀 FULL TOUCH GUI EVERYWHERE — Bye-bye Volume-Key menus! (ANI V26.12-RC4)[/COLOR][/B][/SIZE][/CENTER]
+Flash [B]ANY[/B] ANI ZIP (Modules, AnyKernel3 Kernels, [ICODE]ANI-Debloater.zip[/ICODE], Demo, ANF Filemanager, DFE+RO2RW) directly inside [B]Magisk, KernelSU & APatch Manager[/B] or [B]Custom Recovery[/B] — opens the [B]exact same 60–120Hz Material 3 Touch GUI + Stereo Speaker Audio[/B], with [B]1-Tap Recovery Handover[/B] ([ICODE]openrecoveryscript[/ICODE] + preset replay) for live partition writes! [I](Automatic Volume-Key fallback on Android <10 / headless.)[/I]
 
 [CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
 
@@ -23,7 +28,7 @@
 [SIZE=5][B][COLOR=#0099CC]What is ANI-Debloater?[/COLOR][/B][/SIZE]
 [B]ANI-Debloater[/B] is a universal, zero-hardcoded-list debloater for Android 10–17+ ([ICODE]arm64-v8a[/ICODE] & [ICODE]armeabi-v7a[/ICODE]). Instead of relying on outdated static package lists, it scans your device's real partitions live at flash time, detects every installed system APK, clearly warns you about [B]background & core system apps that are not in the launcher[/B], and creates a clean [B][COLOR=#00AA55]100% systemless[/COLOR][/B] overlay module for [B]Magisk[/B], [B]KernelSU[/B], and [B]APatch[/B].
 
-Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Next-Installer (ANI) V26.11-RC5[/URL][/B], the exact same flashable ZIP gives you a modern [B]AMOLED Modern Material 3 You 60–120Hz Touch GUI[/B] in Custom Recovery ([B]TWRP[/B], [B]OrangeFox[/B], [B]AERA Recovery[/B], [B]PitchBlack[/B]) AND an automatic [B]native C Volume Key Selector[/B] (with Back navigation & [ICODE]--preset[/ICODE] support) when flashed inside the [B]Magisk[/B], [B]KernelSU[/B], or [B]APatch[/B] app!
+Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Next-Installer (ANI) V26.12-RC4[/URL][/B], the exact same flashable ZIP gives you the [B]full 60–120Hz AMOLED Modern Material 3 You Touch GUI + Stereo Speaker Audio[/B] in [B]BOTH[/B] Custom Recovery ([B]TWRP[/B], [B]OrangeFox[/B], [B]AERA Recovery[/B], [B]PitchBlack[/B]) [B]AND directly inside the Magisk, KernelSU, or APatch Manager app[/B] on Android 10–17+ (bye-bye mandatory Volume Keys — with automatic Volume Key fallback on Android <10)!
 
 [SIZE=4][B][COLOR=#0099CC]Highlights[/COLOR][/B][/SIZE]
 [LIST]
@@ -42,7 +47,7 @@ Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Nex
   [*][B]OEM Extra Partitions:[/B] Automatic [ICODE]post-fs-data.sh[/ICODE] bind-mount helper for non-standard OEM partitions without [ICODE]/system/<part>[/ICODE] symlinks.
   [/LIST]
 [*][B][COLOR=#9B59B6]Persistent State & Effortless Restore:[/COLOR][/B] Re-flash the same ZIP anytime — previously masked apps are automatically pre-checked with [ICODE][ACTIVE][/ICODE] badges so you can uncheck individual apps to restore them, add new ones, or select [B]Reset All Debloats[/B] to restore everything on next boot!
-[*][B][COLOR=#0099CC]Powered by ANI V26.11-RC5 & ANF:[/COLOR][/B] [B]AMOLED Modern[/B] Material 3 You default theme ([B]Monochrome White[/B] default + [B]8 Live Accent Colors[/B]), [B]17 redesigned Material 3 icons[/B], 1-tap stay-open [B]Appearance Bottom Sheet[/B] (8 themes, 8 accents, 7 SIL OFL fonts, 5 VSYNC transitions), punch-hole-safe [B]Top Status Bar[/B] (clock + Slot A/B + battery), lossless [ICODE].png[/ICODE] screenshots ([ICODE]Vol-Down + Power[/ICODE]), fixed MT Type-B touch scrolling, integrated [B]AROMA-Next-Filemanager (ANF)[/B] with 1-tap [B]Bootloop-Saver (Disable ALL Modules)[/B] & Quick Reboot, and automatic [ICODE]BOOTMODE=1[/ICODE] Volume Key mode with Back navigation.
+[*][B][COLOR=#0099CC]Powered by ANI V26.12-RC4 & ANF:[/COLOR][/B] Full [B]Android 10–17+ [ICODE]BOOTMODE=1[/ICODE] Touch GUI + Stereo Speaker Audio[/B] inside Magisk/KernelSU/APatch, [B]AMOLED Modern[/B] Material 3 You theme ([B]8 Live Accents[/B], [B]7 Fonts[/B], [B]5 Live UI Sound Packs[/B], [B]Full-Screen Landscape Rotation[/B]), punch-hole-safe [B]Top Status Bar[/B] (local clock + Slot A/B + battery), lossless [ICODE].png[/ICODE] screenshots, and integrated [B]AROMA-Next-Filemanager (ANF)[/B] with 1-tap [B]Bootloop-Saver[/B]!
 [/LIST]
 
 [CENTER][COLOR=#555555]━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/COLOR][/CENTER]
@@ -52,7 +57,7 @@ Built on [B][URL=https://xdaforums.com/t/aroma-next-installer.4809387/]AROMA-Nex
 
 [LIST=1]
 [*]Download [B][COLOR=#00AA55]ANI-Debloater.zip[/COLOR][/B] and copy it to your phone.
-[*]Flash it in [B]Custom Recovery[/B] (TWRP / OrangeFox / AERA → Touch GUI) or in the [B]Magisk / KernelSU / APatch[/B] app (Volume Key Selector).
+[*]Flash it in [B]Magisk / KernelSU / APatch Manager[/B] OR in [B]Custom Recovery[/B] (TWRP / OrangeFox / AERA) — full Material 3 Touch GUI opens in both!
 [*]Wait a few seconds for the live partition scan to finish.
 [*]Choose your [B]App Filter[/B] ([I]All Apps with warnings[/I], [I]Launcher Apps Only[/I], or [I]Reset All Debloats[/I]) and pick which [B]Partitions[/B] you want to browse.
 [*]Check the apps to remove on each partition's pages, review the [B]Debloat Summary[/B], confirm any warnings, and tap [B]Apply Now[/B].
@@ -96,7 +101,7 @@ python tests/test_debloater.py[/CODE]
 [SIZE=4][B][COLOR=#0099CC]Links & Credits[/COLOR][/B][/SIZE]
 [LIST]
 [*][B]Source, Releases & Changelog (GitHub):[/B] [URL=https://github.com/Miustone/ANI-Debloater]https://github.com/Miustone/ANI-Debloater[/URL]
-[*][B]Powered by AROMA-Next-Installer (ANI V26.11-RC5):[/B] [URL=https://github.com/Miustone/AROMA-Next-Installer]GitHub[/URL] • [URL=https://xdaforums.com/t/aroma-next-installer.4809387/]XDA Thread[/URL]
+[*][B]Powered by AROMA-Next-Installer (ANI V26.12-RC4):[/B] [URL=https://github.com/Miustone/AROMA-Next-Installer]GitHub[/URL] • [URL=https://xdaforums.com/t/aroma-next-installer.4809387/]XDA Thread[/URL]
 [*][B]Support:[/B] [URL=https://xdaforums.com/m/miustone.4756773/][COLOR=#00AA55]Miustone[/COLOR][/URL] (XDA & [URL=https://github.com/Miustone]GitHub[/URL])
 [*][B]Original AROMA Installer:[/B] [URL=https://github.com/amarullz/AROMA-Installer]Ahmad Amarullah (amarullz)[/URL] — [COLOR=#7F8C8D]2013 amarullz | 2026 Miustone — Apache License 2.0[/COLOR]
 [/LIST]

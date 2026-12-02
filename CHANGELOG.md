@@ -4,6 +4,16 @@ All notable changes in **ANI-Debloater (Dynamic Systemless Debloater)** are docu
 
 ---
 
+## [v1.2] — 2026-12-02
+
+Engine upgrade to **[AROMA-Next-Installer (`ANI`) V26.12-RC4](https://github.com/Miustone/AROMA-Next-Installer)**.
+
+### Upgraded & Changed
+- **Full Native Touch GUI + Stereo Speaker Audio Inside Magisk / KernelSU / APatch (`BOOTMODE=1`, Android 10–17+):** Flashing `ANI-Debloater.zip` directly inside your Root Manager app now launches the full 60–120Hz AMOLED Modern Material 3 Touch GUI & 5 Live UI Sound Packs over Android's stereo speakers — browse & toggle hundreds of system apps by touch right inside Android (automatic Volume-Key fallback on Android <10 / headless)!
+- Includes Full-Screen Landscape Rotation (`0°/90°/180°/270°` keeping the Appearance menu open), accurate local status-bar clock, refined haptics, and exclusive touch capture (`EVIOCGRAB`).
+
+---
+
 ## [v1.1-RC5] — 2026-11-27
 
 Engine upgrade to **[AROMA-Next-Installer (`ANI`) V26.11-RC5](https://github.com/Miustone/AROMA-Next-Installer)** & **[AROMA-Next-Filemanager (`ANF`)](https://github.com/Miustone/AROMA-Next-Installer)**.
